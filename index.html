@@ -33,7 +33,6 @@
             padding: 20px 18px 28px;
         }
 
-        /* header */
         .app-header {
             display: flex;
             justify-content: space-between;
@@ -60,9 +59,8 @@
             font-weight: 500;
         }
 
-        /* danh sách bài học - thanh lăn dọc */
         .lesson-scroll {
-            max-height: 220px;
+            max-height: 200px;
             overflow-y: auto;
             margin: 14px 0 18px 0;
             padding-right: 4px;
@@ -125,7 +123,6 @@
             color: #2d241c;
         }
 
-        /* thanh tiến độ tổng */
         .global-progress {
             background: #f3ede7;
             border-radius: 60px;
@@ -156,12 +153,11 @@
             white-space: nowrap;
         }
 
-        /* Nội dung bài học (ẩn cho đến khi nhấn bài 1) */
         .lesson-detail {
             margin-top: 12px;
             border-top: 2px dashed #e4d8ce;
             padding-top: 16px;
-            display: none; /* ẩn mặc định */
+            display: none;
         }
         .lesson-detail.visible {
             display: block;
@@ -174,18 +170,21 @@
             border-radius: 60px;
             padding: 4px;
             margin-bottom: 16px;
+            flex-wrap: wrap;
         }
         .detail-tab {
             flex: 1;
             border: none;
             background: transparent;
-            padding: 10px 0;
+            padding: 10px 6px;
             border-radius: 40px;
             font-weight: 500;
-            font-size: 14px;
+            font-size: 13px;
             color: #5b4a3a;
             cursor: pointer;
             transition: 0.15s;
+            min-width: 70px;
+            text-align: center;
         }
         .detail-tab.active {
             background: #ffffff;
@@ -193,7 +192,7 @@
             color: #3e2e23;
             font-weight: 600;
         }
-        .detail-tab i { margin-right: 6px; }
+        .detail-tab i { margin-right: 4px; }
 
         .detail-content {
             display: block;
@@ -204,7 +203,7 @@
         }
         @keyframes fade { 0% { opacity: 0.6; } 100% { opacity: 1; } }
 
-        /* Flashcard - lật thẻ */
+        /* Flashcard */
         .flashcard-box {
             background: #fcf9f6;
             border-radius: 28px;
@@ -316,7 +315,201 @@
             border-color: #b87333;
         }
 
-        /* đọc hiểu */
+        /* ===== TRẮC NGHIỆM TỪ VỰNG ===== */
+        .quiz-box {
+            background: #fcf9f6;
+            border-radius: 28px;
+            padding: 20px 14px;
+        }
+        .quiz-question {
+            background: white;
+            border-radius: 24px;
+            padding: 18px 16px;
+            border: 1px solid #ede5dc;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .quiz-question .q-han {
+            font-size: 32px;
+            font-weight: 600;
+            color: #2d241c;
+        }
+        .quiz-question .q-label {
+            font-size: 14px;
+            color: #9a897b;
+            margin-top: 6px;
+        }
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .quiz-option {
+            background: white;
+            border: 2px solid #ede5dc;
+            border-radius: 16px;
+            padding: 14px 18px;
+            font-size: 16px;
+            color: #3e2e23;
+            cursor: pointer;
+            transition: 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .quiz-option:hover { background: #f7f2ed; }
+        .quiz-option .opt-letter {
+            font-weight: 700;
+            color: #b87333;
+            min-width: 28px;
+        }
+        .quiz-option.correct {
+            background: #e8f7ee;
+            border-color: #9ed8b4;
+        }
+        .quiz-option.wrong {
+            background: #fdeaea;
+            border-color: #efaaaa;
+        }
+        .quiz-option.disabled {
+            cursor: default;
+            opacity: 0.7;
+        }
+        .quiz-option.show-correct {
+            border-color: #9ed8b4;
+            background: #e8f7ee;
+        }
+        .quiz-score {
+            text-align: center;
+            font-weight: 600;
+            font-size: 18px;
+            color: #3e2e23;
+            margin: 10px 0 14px;
+        }
+        .quiz-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .quiz-actions button {
+            flex: 1;
+            border: none;
+            border-radius: 40px;
+            padding: 12px 0;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.12s;
+        }
+        .btn-next-quiz {
+            background: #b87333;
+            color: white;
+            box-shadow: 0 4px 8px rgba(184,115,51,0.2);
+        }
+        .btn-next-quiz:active { background: #a05f29; }
+        .btn-reset-quiz {
+            background: #ede5dc;
+            color: #3e2e23;
+            flex: 0.5;
+        }
+        .btn-reset-quiz:active { background: #dccfc3; }
+        .quiz-progress {
+            text-align: center;
+            font-size: 14px;
+            color: #9a897b;
+            margin-bottom: 12px;
+        }
+
+        /* ===== GHÉP NGHĨA ===== */
+        .match-box {
+            background: #fcf9f6;
+            border-radius: 28px;
+            padding: 20px 14px;
+        }
+        .match-area {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .match-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .match-left {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            flex: 1;
+        }
+        .match-right {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            flex: 1;
+        }
+        .match-item {
+            background: white;
+            border: 2px solid #ede5dc;
+            border-radius: 12px;
+            padding: 10px 16px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.15s;
+            user-select: none;
+            min-width: 60px;
+            text-align: center;
+        }
+        .match-item:hover { background: #f7f2ed; }
+        .match-item.selected {
+            border-color: #b87333;
+            background: #efe7df;
+        }
+        .match-item.matched {
+            border-color: #9ed8b4;
+            background: #e8f7ee;
+            cursor: default;
+            opacity: 0.8;
+        }
+        .match-item.wrong-match {
+            border-color: #efaaaa;
+            background: #fdeaea;
+            animation: shake 0.3s ease;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        .match-status {
+            text-align: center;
+            font-size: 14px;
+            color: #5b4a3a;
+            margin: 12px 0 8px;
+        }
+        .match-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .match-actions button {
+            flex: 1;
+            border: none;
+            border-radius: 40px;
+            padding: 12px 0;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.12s;
+        }
+        .btn-reset-match {
+            background: #ede5dc;
+            color: #3e2e23;
+        }
+        .btn-reset-match:active { background: #dccfc3; }
+
+        /* reading */
         .reading-box {
             background: #fcf9f6;
             border-radius: 28px;
@@ -359,22 +552,18 @@
             border-radius: 12px;
             transition: 0.15s;
         }
-
-        /* Kết quả từng câu: đúng = xanh, sai = đỏ */
         .question-block label.answer-correct {
             color: #167a3d;
             background: #e8f7ee;
             border: 1px solid #9ed8b4;
             font-weight: 600;
         }
-
         .question-block label.answer-wrong {
             color: #c62828;
             background: #fdeaea;
             border: 1px solid #efaaaa;
             font-weight: 600;
         }
-
         .question-block .correct-answer {
             margin-top: 7px;
             padding: 7px 10px;
@@ -384,12 +573,10 @@
             font-size: 14px;
             font-weight: 600;
         }
-
         .question-block .correct-answer.is-correct {
             background: #edf9f1;
             color: #167a3d;
         }
-
         .question-block.answered {
             border-color: #d8ccc1;
         }
@@ -438,7 +625,6 @@
             min-height: 32px;
         }
 
-        /* empty state cho bài 2-9 */
         .empty-lesson {
             text-align: center;
             padding: 30px 10px;
@@ -462,33 +648,29 @@
             .card-front .han { font-size: 28px; }
             .card-back .pinyin { font-size: 20px; }
             .card-back .meaning { font-size: 18px; }
+            .detail-tab { font-size: 12px; padding: 8px 4px; }
+            .match-item { font-size: 13px; padding: 8px 12px; }
         }
     </style>
 </head>
 <body>
 <div class="app" id="app">
 
-    <!-- header -->
     <div class="app-header">
         <h1><i class="fas fa-chalkboard-teacher"></i> Đọc 2 cùng cô Nana</h1>
         <span class="sub"><i class="far fa-star"></i> 10 bài</span>
     </div>
 
-    <!-- thanh tiến độ chung -->
     <div class="global-progress">
         <i class="fas fa-flag-checkered" style="color:#b87333;"></i>
         <div class="bar-bg"><div class="bar-fill" id="globalProgressFill" style="width: 0%;"></div></div>
         <span class="label" id="globalProgressLabel">0%</span>
     </div>
 
-    <!-- danh sách bài học (thanh lăn dọc) -->
     <div class="lesson-scroll">
-        <div class="lesson-grid" id="lessonGrid">
-            <!-- JS render 10 bài -->
-        </div>
+        <div class="lesson-grid" id="lessonGrid"></div>
     </div>
 
-    <!-- Nội dung chi tiết bài học (ẩn mặc định) -->
     <div class="lesson-detail" id="lessonDetail">
         <div class="empty-lesson">
             <i class="fas fa-hand-pointer"></i>
@@ -504,7 +686,6 @@
 <script>
 (function() {
     // ======================= DATA =======================
-    // 10 bài, bài 1 và bài 2 có nội dung; Flashcard và Đọc hiểu chỉ hiện khi nhấn vào bài có dữ liệu
     const LESSONS = {};
     
     // Bài 1
@@ -540,21 +721,11 @@
             { q: '张三埋银子的地方是？', options: ['A. 院子里', 'B. 屋子内', 'C. 邻居家'], correct: 0 },
             { q: '阿二用什么工具挖银子？', options: ['A. 工具', 'B. 手', 'C. 棍子'], correct: 0 },
             { q: '张三一共得了多少银子？', options: ['A. 三百两', 'B. 二百两', 'C. 五百两'], correct: 0 },
-            { q: '故事中阿二是什么身份？', options: ['A. 邻居', 'B. 兄弟', 'C. 朋友'], correct: 0 },
-            { q: '张三为什么怕银子被偷？', options: ['A. 因为从没见过这么多', 'B. 因为院子不安全', 'C. 因为邻居很多'], correct: 0 },
-            { q: '阿二偷看时的心情是？', options: ['A. 奇怪', 'B. 害怕', 'C. 生气'], correct: 0 },
-            { q: '张三埋好银子后做了什么？', options: ['A. 竖了牌子', 'B. 告诉了阿二', 'C. 离开了家'], correct: 0 },
-            { q: '阿二藏好银子后写了什么？', options: ['A. 隔壁阿二不曾偷', 'B. 此地无银三百两', 'C. 谢谢张三'], correct: 0 },
-            { q: '故事中"暗暗"的意思是？', options: ['A. 偷偷地', 'B. 光明正大', 'C. 急忙'], correct: 0 },
-            { q: '阿二"忍不住"是因为？', options: ['A. 好奇', 'B. 害怕', 'C. 生气'], correct: 0 },
-            { q: '张三的牌子写了几个字？', options: ['A. 7个字', 'B. 6个字', 'C. 8个字'], correct: 0 },
-            { q: '阿二的牌子写了几个字？', options: ['A. 7个字', 'B. 6个字', 'C. 8个字'], correct: 0 },
-            { q: '故事发生在什么时间？', options: ['A. 晚上', 'B. 早上', 'C. 中午'], correct: 0 },
-            { q: '张三和阿二的关系是？', options: ['A. 邻居', 'B. 兄弟', 'C. 朋友'], correct: 0 }
+            { q: '故事中阿二是什么身份？', options: ['A. 邻居', 'B. 兄弟', 'C. 朋友'], correct: 0 }
         ]
     };
 
-    // Bài 2: 塞翁失马
+    // Bài 2
     LESSONS[2] = {
         title: 'Bài 2: 塞翁失马',
         vocab: [
@@ -615,7 +786,6 @@
         ]
     };
 
-    // bài 3-10 để trống
     for (let i = 3; i <= 10; i++) {
         LESSONS[i] = null;
     }
@@ -627,7 +797,18 @@
     let vocabData = [];
     let isFlipped = false;
 
-    // DOM
+    // Quiz state
+    let quizQuestions = [];
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    // Match state
+    let matchPairs = [];
+    let matchSelectedLeft = null;
+    let matchSelectedRight = null;
+    let matchedPairs = [];
+
     const lessonGrid = document.getElementById('lessonGrid');
     const lessonDetail = document.getElementById('lessonDetail');
     const globalFill = document.getElementById('globalProgressFill');
@@ -654,18 +835,35 @@
         }
     }
 
-    // ======================= CHỌN BÀI =======================
     function selectLesson(idx) {
         currentLessonIdx = idx;
-        // highlight
         document.querySelectorAll('.lesson-btn').forEach(b => {
             b.classList.toggle('active', parseInt(b.dataset.index) === idx);
         });
         renderLessonDetail(idx);
-        // cập nhật progress
         const progress = Math.min(100, Math.round((idx / 10) * 100));
         globalFill.style.width = progress + '%';
         globalLabel.textContent = progress + '%';
+    }
+
+    // ======================= TẠO CÂU HỎI TRẮC NGHIỆM TỪ VỰNG =======================
+    function generateQuizQuestions(vocab) {
+        const questions = [];
+        const shuffled = shuffleArray([...vocab]);
+        const numQuestions = Math.min(shuffled.length, 10);
+        for (let i = 0; i < numQuestions; i++) {
+            const correct = shuffled[i];
+            // lấy 3 đáp án sai khác
+            const others = vocab.filter(v => v.han !== correct.han);
+            const wrongs = shuffleArray(others).slice(0, 3);
+            const options = shuffleArray([correct, ...wrongs]);
+            questions.push({
+                han: correct.han,
+                correct: correct.meaning,
+                options: options.map(o => o.meaning)
+            });
+        }
+        return questions;
     }
 
     // ======================= RENDER CHI TIẾT BÀI =======================
@@ -674,7 +872,6 @@
         const detail = document.getElementById('lessonDetail');
         
         if (!lesson) {
-            // bài trống
             detail.classList.add('visible');
             detail.innerHTML = `
                 <div class="empty-lesson">
@@ -686,18 +883,33 @@
             return;
         }
 
-        // bài có nội dung
         detail.classList.add('visible');
         vocabData = lesson.vocab;
         shuffledVocab = [...vocabData];
         currentCardIndex = 0;
         isFlipped = false;
 
+        // Tạo câu hỏi quiz
+        quizQuestions = generateQuizQuestions(vocabData);
+        quizIndex = 0;
+        quizScore = 0;
+        quizAnswered = false;
+
+        // Tạo ghép nghĩa
+        matchPairs = shuffleArray([...vocabData]).slice(0, 10);
+        matchSelectedLeft = null;
+        matchSelectedRight = null;
+        matchedPairs = [];
+
         detail.innerHTML = `
             <div class="detail-tabs">
                 <button class="detail-tab active" data-tab="flashcard"><i class="fas fa-layer-group"></i> Flashcard</button>
+                <button class="detail-tab" data-tab="quiz"><i class="fas fa-question-circle"></i> Trắc nghiệm</button>
+                <button class="detail-tab" data-tab="match"><i class="fas fa-link"></i> Ghép nghĩa</button>
                 <button class="detail-tab" data-tab="reading"><i class="fas fa-align-left"></i> Đọc hiểu</button>
             </div>
+
+            <!-- FLASHCARD -->
             <div id="detailFlashcard" class="detail-content">
                 <div class="flashcard-box">
                     <div class="card-flipper" id="cardFlipper">
@@ -724,6 +936,47 @@
                     </div>
                 </div>
             </div>
+
+            <!-- QUIZ -->
+            <div id="detailQuiz" class="detail-content hidden">
+                <div class="quiz-box" id="quizBox">
+                    <div class="quiz-progress" id="quizProgress">Câu 1 / ${quizQuestions.length}</div>
+                    <div class="quiz-question">
+                        <div class="q-han" id="quizHan">${quizQuestions[0]?.han || ''}</div>
+                        <div class="q-label">Chọn nghĩa đúng của từ trên</div>
+                    </div>
+                    <div class="quiz-options" id="quizOptions">
+                        ${quizQuestions[0]?.options.map((opt, i) => `
+                            <div class="quiz-option" data-optindex="${i}">
+                                <span class="opt-letter">${String.fromCharCode(65 + i)}.</span>
+                                <span>${opt}</span>
+                            </div>
+                        `).join('') || ''}
+                    </div>
+                    <div class="quiz-score" id="quizScore">⭐ 0 / ${quizQuestions.length}</div>
+                    <div class="quiz-actions">
+                        <button class="btn-reset-quiz" id="resetQuizBtn"><i class="fas fa-undo-alt"></i> Làm lại</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MATCH -->
+            <div id="detailMatch" class="detail-content hidden">
+                <div class="match-box">
+                    <div class="match-status" id="matchStatus">Ghép từ Hán với nghĩa tiếng Việt</div>
+                    <div class="match-area" id="matchArea">
+                        <div class="match-row">
+                            <div class="match-left" id="matchLeft"></div>
+                            <div class="match-right" id="matchRight"></div>
+                        </div>
+                    </div>
+                    <div class="match-actions">
+                        <button class="btn-reset-match" id="resetMatchBtn"><i class="fas fa-undo-alt"></i> Làm lại</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- READING -->
             <div id="detailReading" class="detail-content hidden">
                 <div class="reading-box">
                     <div class="reading-text">${lesson.reading}</div>
@@ -755,13 +1008,15 @@
                 document.querySelectorAll('.detail-tab').forEach(t => t.classList.remove('active'));
                 this.classList.add('active');
                 const target = this.dataset.tab;
-                document.getElementById('detailFlashcard').classList.toggle('hidden', target !== 'flashcard');
-                document.getElementById('detailReading').classList.toggle('hidden', target !== 'reading');
-                // reset flip khi chuyển tab
+                ['detailFlashcard', 'detailQuiz', 'detailMatch', 'detailReading'].forEach(id => {
+                    document.getElementById(id).classList.toggle('hidden', id !== 'detail' + target.charAt(0).toUpperCase() + target.slice(1));
+                });
                 if (target === 'flashcard') {
                     document.getElementById('cardInner').classList.remove('flipped');
                     isFlipped = false;
                 }
+                if (target === 'match') renderMatch();
+                if (target === 'quiz') renderQuiz();
             });
         });
 
@@ -775,7 +1030,7 @@
         const prevBtn = document.getElementById('prevCard');
         const nextBtn = document.getElementById('nextCard');
         const shuffleBtn = document.getElementById('shuffleCardBtn');
-        const vocabChips = document.querySelectorAll('.vocab-chip');
+        let vocabChips = document.querySelectorAll('.vocab-chip');
 
         function renderCard(index) {
             const item = shuffledVocab[index];
@@ -783,23 +1038,19 @@
                 cardHan.textContent = item.han;
                 cardPinyin.textContent = item.pinyin;
                 cardMeaning.textContent = item.meaning;
-                // reset flip
                 cardInner.classList.remove('flipped');
                 isFlipped = false;
-                // highlight chip
                 vocabChips.forEach((chip, i) => {
                     chip.classList.toggle('active-chip', i === index);
                 });
             }
         }
 
-        // Lật thẻ
         function flipCard() {
             isFlipped = !isFlipped;
             cardInner.classList.toggle('flipped', isFlipped);
         }
 
-        // Sự kiện lật
         flipper.addEventListener('click', flipCard);
         flipBtn.addEventListener('click', flipCard);
 
@@ -815,13 +1066,12 @@
             shuffledVocab = shuffleArray([...vocabData]);
             currentCardIndex = 0;
             renderCard(currentCardIndex);
-            // cập nhật vocab strip
             const strip = document.getElementById('vocabStrip');
             strip.innerHTML = shuffledVocab.map((v, i) => 
                 `<span class="vocab-chip ${i === 0 ? 'active-chip' : ''}" data-idx="${i}">${v.han}</span>`
             ).join('');
-            // gắn lại sự kiện cho chip
-            document.querySelectorAll('.vocab-chip').forEach(chip => {
+            vocabChips = document.querySelectorAll('.vocab-chip');
+            vocabChips.forEach(chip => {
                 chip.addEventListener('click', function() {
                     const idx = parseInt(this.dataset.idx);
                     currentCardIndex = idx;
@@ -830,8 +1080,7 @@
             });
         });
 
-        // Click vào chip để chuyển
-        document.querySelectorAll('.vocab-chip').forEach(chip => {
+        vocabChips.forEach(chip => {
             chip.addEventListener('click', function() {
                 const idx = parseInt(this.dataset.idx);
                 currentCardIndex = idx;
@@ -839,29 +1088,179 @@
             });
         });
 
-        // ===== ĐỌC HIỂU =====
+        // ===== QUIZ =====
+        function renderQuiz() {
+            const q = quizQuestions[quizIndex];
+            if (!q) return;
+            document.getElementById('quizHan').textContent = q.han;
+            document.getElementById('quizProgress').textContent = `Câu ${quizIndex + 1} / ${quizQuestions.length}`;
+            document.getElementById('quizScore').textContent = `⭐ ${quizScore} / ${quizQuestions.length}`;
+            const container = document.getElementById('quizOptions');
+            container.innerHTML = q.options.map((opt, i) => `
+                <div class="quiz-option" data-optindex="${i}">
+                    <span class="opt-letter">${String.fromCharCode(65 + i)}.</span>
+                    <span>${opt}</span>
+                </div>
+            `).join('');
+            quizAnswered = false;
+            document.querySelectorAll('.quiz-option').forEach(el => {
+                el.classList.remove('correct', 'wrong', 'disabled', 'show-correct');
+                el.addEventListener('click', function() {
+                    if (quizAnswered) return;
+                    const selected = parseInt(this.dataset.optindex);
+                    const isCorrect = selected === quizQuestions[quizIndex].options.indexOf(quizQuestions[quizIndex].correct);
+                    quizAnswered = true;
+                    // highlight
+                    document.querySelectorAll('.quiz-option').forEach(opt => {
+                        opt.classList.add('disabled');
+                        const idx = parseInt(opt.dataset.optindex);
+                        if (idx === quizQuestions[quizIndex].options.indexOf(quizQuestions[quizIndex].correct)) {
+                            opt.classList.add('show-correct');
+                        }
+                    });
+                    if (isCorrect) {
+                        this.classList.add('correct');
+                        quizScore++;
+                        document.getElementById('quizScore').textContent = `⭐ ${quizScore} / ${quizQuestions.length}`;
+                    } else {
+                        this.classList.add('wrong');
+                    }
+                    // tự động chuyển sau 1.2s
+                    setTimeout(() => {
+                        if (quizIndex < quizQuestions.length - 1) {
+                            quizIndex++;
+                            renderQuiz();
+                        } else {
+                            document.getElementById('quizProgress').textContent = '🎉 Hoàn thành!';
+                            document.getElementById('quizHan').textContent = '🎊 Chúc mừng!';
+                            document.getElementById('quizOptions').innerHTML = `<div style="text-align:center;padding:20px;color:#b87333;font-size:18px;">Bạn đã hoàn thành trắc nghiệm!<br>Điểm: ${quizScore}/${quizQuestions.length}</div>`;
+                        }
+                    }, 1200);
+                });
+            });
+        }
+
+        document.getElementById('resetQuizBtn').addEventListener('click', function() {
+            quizQuestions = generateQuizQuestions(vocabData);
+            quizIndex = 0;
+            quizScore = 0;
+            quizAnswered = false;
+            renderQuiz();
+        });
+
+        // ===== MATCH =====
+        function renderMatch() {
+            const leftContainer = document.getElementById('matchLeft');
+            const rightContainer = document.getElementById('matchRight');
+            const status = document.getElementById('matchStatus');
+
+            if (matchedPairs.length === matchPairs.length) {
+                status.textContent = '🎉 Tuyệt vời! Bạn đã ghép đúng tất cả!';
+            } else {
+                status.textContent = `Đã ghép: ${matchedPairs.length} / ${matchPairs.length}`;
+            }
+
+            const leftItems = matchPairs.filter((p, i) => !matchedPairs.includes(i));
+            const rightItems = matchPairs.filter((p, i) => !matchedPairs.includes(i));
+
+            leftContainer.innerHTML = leftItems.map((p, idx) => `
+                <div class="match-item" data-type="left" data-pairidx="${matchPairs.indexOf(p)}">
+                    ${p.han}
+                </div>
+            `).join('');
+
+            // shuffle right
+            const shuffledRight = shuffleArray([...rightItems]);
+            rightContainer.innerHTML = shuffledRight.map((p) => `
+                <div class="match-item" data-type="right" data-pairidx="${matchPairs.indexOf(p)}">
+                    ${p.meaning}
+                </div>
+            `).join('');
+
+            // show matched items
+            matchedPairs.forEach(idx => {
+                const p = matchPairs[idx];
+                leftContainer.innerHTML += `<div class="match-item matched">${p.han} ✅</div>`;
+                rightContainer.innerHTML += `<div class="match-item matched">${p.meaning} ✅</div>`;
+            });
+
+            // Event
+            document.querySelectorAll('.match-item:not(.matched)').forEach(el => {
+                el.addEventListener('click', function() {
+                    if (this.classList.contains('matched')) return;
+                    const type = this.dataset.type;
+                    const pairIdx = parseInt(this.dataset.pairidx);
+
+                    if (type === 'left') {
+                        if (matchSelectedLeft) {
+                            matchSelectedLeft.classList.remove('selected');
+                            if (matchSelectedLeft === this) {
+                                matchSelectedLeft = null;
+                                return;
+                            }
+                        }
+                        matchSelectedLeft = this;
+                        this.classList.add('selected');
+                    } else {
+                        if (matchSelectedRight) {
+                            matchSelectedRight.classList.remove('selected');
+                            if (matchSelectedRight === this) {
+                                matchSelectedRight = null;
+                                return;
+                            }
+                        }
+                        matchSelectedRight = this;
+                        this.classList.add('selected');
+                    }
+
+                    if (matchSelectedLeft && matchSelectedRight) {
+                        const leftIdx = parseInt(matchSelectedLeft.dataset.pairidx);
+                        const rightIdx = parseInt(matchSelectedRight.dataset.pairidx);
+                        if (leftIdx === rightIdx && !matchedPairs.includes(leftIdx)) {
+                            matchedPairs.push(leftIdx);
+                            matchSelectedLeft.classList.remove('selected');
+                            matchSelectedRight.classList.remove('selected');
+                            matchSelectedLeft = null;
+                            matchSelectedRight = null;
+                            renderMatch();
+                        } else {
+                            matchSelectedLeft.classList.add('wrong-match');
+                            matchSelectedRight.classList.add('wrong-match');
+                            setTimeout(() => {
+                                matchSelectedLeft.classList.remove('selected', 'wrong-match');
+                                matchSelectedRight.classList.remove('selected', 'wrong-match');
+                                matchSelectedLeft = null;
+                                matchSelectedRight = null;
+                            }, 400);
+                        }
+                    }
+                });
+            });
+        }
+
+        document.getElementById('resetMatchBtn').addEventListener('click', function() {
+            matchPairs = shuffleArray([...vocabData]).slice(0, Math.min(10, vocabData.length));
+            matchSelectedLeft = null;
+            matchSelectedRight = null;
+            matchedPairs = [];
+            renderMatch();
+        });
+
+        // ===== READING =====
         const resetBtn = document.getElementById('resetReadingBtn');
         const feedback = document.getElementById('feedbackArea');
 
-        // Chấm ngay khi chọn đáp án của từng câu.
         lesson.questions.forEach((q, idx) => {
             const radios = document.querySelectorAll(`input[name="q${idx}"]`);
-
             radios.forEach(radio => {
                 radio.addEventListener('change', function() {
                     const selected = parseInt(this.value);
                     const questionBlock = this.closest('.question-block');
                     const labels = questionBlock.querySelectorAll('label');
                     const answerFeedback = document.getElementById(`answerFeedback${idx}`);
-
-                    // Xóa trạng thái cũ của các đáp án.
                     labels.forEach(label => {
                         label.classList.remove('answer-correct', 'answer-wrong');
                     });
-
-                    // Đáp án đã chọn:
-                    // - đúng -> xanh
-                    // - sai -> đỏ
                     const selectedLabel = this.closest('label');
                     if (selected === q.correct) {
                         selectedLabel.classList.add('answer-correct');
@@ -872,39 +1271,33 @@
                         answerFeedback.className = 'correct-answer';
                         answerFeedback.textContent = `✗ Chưa đúng. Đáp án đúng: ${q.options[q.correct]}`;
                     }
-
                     questionBlock.classList.add('answered');
                 });
             });
         });
 
-        // Làm lại toàn bộ bài đọc hiểu.
         resetBtn.addEventListener('click', function() {
             document.querySelectorAll('.question-block').forEach(questionBlock => {
                 questionBlock.classList.remove('answered');
-
                 questionBlock.querySelectorAll('input[type="radio"]').forEach(radio => {
                     radio.checked = false;
                 });
-
                 questionBlock.querySelectorAll('label').forEach(label => {
                     label.classList.remove('answer-correct', 'answer-wrong');
                 });
             });
-
             document.querySelectorAll('.correct-answer').forEach(box => {
                 box.className = 'correct-answer';
                 box.textContent = '';
             });
-
             feedback.textContent = '🔄 Đã làm lại. Chọn đáp án từng câu để được chấm ngay.';
         });
 
-        // khởi tạo card
         renderCard(0);
+        renderQuiz();
+        renderMatch();
     }
 
-    // ======================= HELPER =======================
     function shuffleArray(arr) {
         for (let i = arr.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
@@ -913,11 +1306,7 @@
         return arr;
     }
 
-    // ======================= KHỞI ĐỘNG =======================
     renderLessonList();
-    // Không tự động mở Bài 1.
-    // Flashcard và Đọc hiểu chỉ xuất hiện sau khi người dùng nhấn vào bài có dữ liệu.
-
 })();
 </script>
 </body>
