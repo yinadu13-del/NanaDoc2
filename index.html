@@ -1,116 +1,924 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="vi">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2575.6">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 28.9px; text-indent: -28.9px; font: 12.0px Menlo; color: #800080}
-    p.p2 {margin: 0.0px 0.0px 0.0px 43.3px; text-indent: -43.4px; font: 12.0px Menlo; color: #800080}
-    p.p3 {margin: 0.0px 0.0px 0.0px 57.8px; text-indent: -57.8px; font: 12.0px Menlo; color: #800080}
-    p.p4 {margin: 0.0px 0.0px 0.0px 72.2px; text-indent: -72.2px; font: 12.0px Menlo; color: #800080}
-    p.p5 {margin: 0.0px 0.0px 0.0px 28.9px; text-indent: -28.9px; font: 12.0px Menlo; color: #800080; min-height: 14.0px}
-    span.s1 {font-variant-ligatures: no-common-ligatures}
-    span.s2 {font: 12.0px Monaco; font-variant-ligatures: no-common-ligatures}
-    span.s3 {font: 12.0px 'Apple Color Emoji'; font-variant-ligatures: no-common-ligatures}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Đọc 2 cùng cô Nana</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f2ede8;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 16px 12px;
+        }
+
+        .app {
+            max-width: 440px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 36px 36px 28px 28px;
+            box-shadow: 0 16px 32px rgba(0,0,0,0.08);
+            overflow: hidden;
+            padding: 20px 18px 28px;
+        }
+
+        /* header */
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            padding: 0 2px;
+        }
+        .app-header h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #3e2e23;
+            letter-spacing: 0.3px;
+        }
+        .app-header h1 i {
+            color: #c0814b;
+            margin-right: 8px;
+        }
+        .app-header .sub {
+            font-size: 14px;
+            background: #efe6dd;
+            padding: 6px 16px;
+            border-radius: 40px;
+            color: #4d3629;
+            font-weight: 500;
+        }
+
+        /* danh sách bài học - thanh lăn dọc */
+        .lesson-scroll {
+            max-height: 220px;
+            overflow-y: auto;
+            margin: 14px 0 18px 0;
+            padding-right: 4px;
+            border-radius: 20px;
+            scrollbar-width: thin;
+            scrollbar-color: #c9b9ab #f0e8e1;
+        }
+        .lesson-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .lesson-scroll::-webkit-scrollbar-track {
+            background: #f0e8e1;
+            border-radius: 20px;
+        }
+        .lesson-scroll::-webkit-scrollbar-thumb {
+            background: #c9b9ab;
+            border-radius: 20px;
+        }
+
+        .lesson-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .lesson-btn {
+            background: #f7f2ed;
+            border: none;
+            border-radius: 60px;
+            padding: 14px 20px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #3e2e23;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.15s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+            width: 100%;
+            text-align: left;
+        }
+        .lesson-btn i {
+            color: #b87333;
+            width: 22px;
+            font-size: 18px;
+        }
+        .lesson-btn:active { background: #e7dcd2; }
+        .lesson-btn.active {
+            background: #dccfc3;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.04);
+            font-weight: 600;
+        }
+        .lesson-btn .badge-free {
+            margin-left: auto;
+            background: #c9b9ab;
+            padding: 2px 14px;
+            border-radius: 40px;
+            font-size: 12px;
+            color: #2d241c;
+        }
+
+        /* thanh tiến độ tổng */
+        .global-progress {
+            background: #f3ede7;
+            border-radius: 60px;
+            padding: 8px 16px;
+            margin: 6px 0 14px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .global-progress .bar-bg {
+            flex: 1;
+            height: 7px;
+            background: #d6cbc1;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .global-progress .bar-fill {
+            height: 100%;
+            width: 0%;
+            background: #b87333;
+            border-radius: 20px;
+            transition: width 0.25s;
+        }
+        .global-progress .label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #5b4a3a;
+            white-space: nowrap;
+        }
+
+        /* Nội dung bài học (ẩn cho đến khi nhấn bài 1) */
+        .lesson-detail {
+            margin-top: 12px;
+            border-top: 2px dashed #e4d8ce;
+            padding-top: 16px;
+            display: none; /* ẩn mặc định */
+        }
+        .lesson-detail.visible {
+            display: block;
+        }
+
+        .detail-tabs {
+            display: flex;
+            gap: 6px;
+            background: #f3ede7;
+            border-radius: 60px;
+            padding: 4px;
+            margin-bottom: 16px;
+        }
+        .detail-tab {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 10px 0;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 14px;
+            color: #5b4a3a;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .detail-tab.active {
+            background: #ffffff;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.02);
+            color: #3e2e23;
+            font-weight: 600;
+        }
+        .detail-tab i { margin-right: 6px; }
+
+        .detail-content {
+            display: block;
+            animation: fade 0.2s ease;
+        }
+        .detail-content.hidden {
+            display: none;
+        }
+        @keyframes fade { 0% { opacity: 0.6; } 100% { opacity: 1; } }
+
+        /* Flashcard - lật thẻ */
+        .flashcard-box {
+            background: #fcf9f6;
+            border-radius: 28px;
+            padding: 20px 12px 18px;
+        }
+        .card-flipper {
+            perspective: 1000px;
+            margin-bottom: 18px;
+            cursor: pointer;
+        }
+        .card-flipper-inner {
+            position: relative;
+            width: 100%;
+            min-height: 160px;
+            transition: transform 0.4s ease;
+            transform-style: preserve-3d;
+        }
+        .card-flipper-inner.flipped {
+            transform: rotateY(180deg);
+        }
+        .card-face {
+            position: absolute;
+            width: 100%;
+            min-height: 160px;
+            backface-visibility: hidden;
+            border-radius: 30px;
+            background: white;
+            border: 1px solid #ede5dc;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 12px;
+        }
+        .card-front {
+            transform: rotateY(0deg);
+            background: #ffffff;
+        }
+        .card-front .han {
+            font-size: 32px;
+            font-weight: 500;
+            color: #2d241c;
+            letter-spacing: 2px;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+            background: #fcf9f6;
+        }
+        .card-back .pinyin {
+            font-size: 22px;
+            color: #b87333;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+        .card-back .meaning {
+            font-size: 20px;
+            color: #4d3629;
+        }
+        .card-hint {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #9a897b;
+        }
+
+        .card-controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+        .card-controls button {
+            background: #efe7df;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-weight: 500;
+            color: #3e2e23;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.12s;
+        }
+        .card-controls button:active { background: #ddd0c4; }
+
+        .vocab-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin: 18px 0 6px;
+        }
+        .vocab-chip {
+            background: #f3ede7;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 14px;
+            color: #3e2e23;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .vocab-chip:hover { background: #e7dcd2; }
+        .vocab-chip.active-chip {
+            background: #dccfc3;
+            border-color: #b87333;
+        }
+
+        /* đọc hiểu */
+        .reading-box {
+            background: #fcf9f6;
+            border-radius: 28px;
+            padding: 16px 14px;
+        }
+        .reading-text {
+            background: white;
+            border-radius: 24px;
+            padding: 18px 16px;
+            font-size: 15px;
+            line-height: 1.7;
+            color: #2d241c;
+            border: 1px solid #ede5dc;
+            margin-bottom: 20px;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+        .reading-text p { margin-bottom: 8px; }
+
+        .question-block {
+            background: white;
+            border-radius: 20px;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+            border: 1px solid #ede5dc;
+        }
+        .question-block p {
+            font-weight: 500;
+            color: #3e2e23;
+            margin-bottom: 6px;
+        }
+        .question-block label {
+            display: block;
+            padding: 8px 10px 8px 32px;
+            margin: 4px 0;
+            position: relative;
+            font-size: 15px;
+            color: #2d241c;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: 0.15s;
+        }
+
+        /* Kết quả từng câu: đúng = xanh, sai = đỏ */
+        .question-block label.answer-correct {
+            color: #167a3d;
+            background: #e8f7ee;
+            border: 1px solid #9ed8b4;
+            font-weight: 600;
+        }
+
+        .question-block label.answer-wrong {
+            color: #c62828;
+            background: #fdeaea;
+            border: 1px solid #efaaaa;
+            font-weight: 600;
+        }
+
+        .question-block .correct-answer {
+            margin-top: 7px;
+            padding: 7px 10px;
+            border-radius: 10px;
+            background: #fff4f4;
+            color: #c62828;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .question-block .correct-answer.is-correct {
+            background: #edf9f1;
+            color: #167a3d;
+        }
+
+        .question-block.answered {
+            border-color: #d8ccc1;
+        }
+        .question-block input[type="radio"] {
+            position: absolute;
+            left: 2px;
+            top: 6px;
+            width: 18px;
+            height: 18px;
+            accent-color: #b87333;
+        }
+        .reading-actions {
+            display: flex;
+            gap: 10px;
+            margin: 8px 0 4px;
+        }
+        .reading-actions button {
+            flex: 1;
+            border: none;
+            border-radius: 40px;
+            padding: 12px 0;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.12s;
+        }
+        .btn-check {
+            background: #b87333;
+            color: white;
+            box-shadow: 0 4px 8px rgba(184,115,51,0.2);
+        }
+        .btn-check:active { background: #a05f29; }
+        .btn-reset {
+            background: #ede5dc;
+            color: #3e2e23;
+            flex: 0.5;
+        }
+        .btn-reset:active { background: #dccfc3; }
+        .feedback-area {
+            margin-top: 10px;
+            background: #f3ede7;
+            border-radius: 20px;
+            padding: 10px 14px;
+            font-size: 15px;
+            color: #3e2e23;
+            min-height: 32px;
+        }
+
+        /* empty state cho bài 2-9 */
+        .empty-lesson {
+            text-align: center;
+            padding: 30px 10px;
+            color: #9a897b;
+            background: #f7f2ed;
+            border-radius: 40px;
+        }
+        .empty-lesson i { font-size: 40px; margin-bottom: 12px; opacity: 0.5; }
+
+        .footnote {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 12px;
+            color: #b1a093;
+            border-top: 1px solid #e4d8ce;
+            padding-top: 14px;
+        }
+
+        @media (max-width: 440px) {
+            .app { padding: 16px 14px 20px; }
+            .card-front .han { font-size: 28px; }
+            .card-back .pinyin { font-size: 20px; }
+            .card-back .meaning { font-size: 18px; }
+        }
+    </style>
 </head>
 <body>
-<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
-<p class="p1"><span class="s1">&lt;html lang="vi"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;head&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;title&gt;Ni</span><span class="s2">ề</span><span class="s1">m vui b</span><span class="s2">ấ</span><span class="s1">t ngờ&lt;/title&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;style&gt;</span></p>
-<p class="p3"><span class="s1"><span class="Apple-converted-space">    </span>body {</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>justify-content: center;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>flex-direction: column;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>height: 100vh;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>margin: 0;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>font-family: 'Poppins', sans-serif;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>background: linear-gradient(135deg, #a8edea, #fed6e3);</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>overflow: hidden;</span></p>
-<p class="p3"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p5"><span class="s1"></span><br></p>
-<p class="p3"><span class="s1"><span class="Apple-converted-space">    </span>.container {</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>background: white;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 20px;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>text-align: center;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>padding: 40px 60px;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>max-width: 500px;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>transition: 0.5s ease;</span></p>
-<p class="p3"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p5"><span class="s1"></span><br></p>
-<p class="p3"><span class="s1"><span class="Apple-converted-space">    </span>.container:hover {</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>transform: scale(1.02);</span></p>
-<p class="p3"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p5"><span class="s1"></span><br></p>
-<p class="p3"><span class="s1"><span class="Apple-converted-space">    </span>h1 {</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>color: #ff6f00;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 28px;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>margin-bottom: 20px;</span></p>
-<p class="p3"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p5"><span class="s1"></span><br></p>
-<p class="p3"><span class="s1"><span class="Apple-converted-space">    </span>a {</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>display: inline-block;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 20px;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>text-decoration: none;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>color: white;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>background-color: #0077cc;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>padding: 12px 25px;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 10px;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>transition: 0.3s;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: 600;</span></p>
-<p class="p3"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p5"><span class="s1"></span><br></p>
-<p class="p3"><span class="s1"><span class="Apple-converted-space">    </span>a:hover {</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>background-color: #005fa3;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>transform: scale(1.05);</span></p>
-<p class="p3"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p5"><span class="s1"></span><br></p>
-<p class="p3"><span class="s1"><span class="Apple-converted-space">    </span>#message {</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 22px;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>color: #e65100;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>margin-top: 25px;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>display: none;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>animation: fadeIn 1s ease forwards;</span></p>
-<p class="p3"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p5"><span class="s1"></span><br></p>
-<p class="p3"><span class="s1"><span class="Apple-converted-space">    </span>#leopardHappy {</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>display: none;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>margin-top: 20px;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 15px;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>box-shadow: 0 4px 10px rgba(0,0,0,0.2);</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>width: 300px;</span></p>
-<p class="p3"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p5"><span class="s1"></span><br></p>
-<p class="p3"><span class="s1"><span class="Apple-converted-space">    </span>@keyframes fadeIn {</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>from { opacity: 0; transform: translateY(10px); }</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>to { opacity: 1; transform: translateY(0); }</span></p>
-<p class="p3"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
-<p class="p1"><span class="s1">&lt;body&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="container"&gt;</span></p>
-<p class="p3"><span class="s1"><span class="Apple-converted-space">    </span>&lt;h1&gt;Bạn s</span><span class="s2">ẵ</span><span class="s1">n sàng cho một ni</span><span class="s2">ề</span><span class="s1">m vui b</span><span class="s2">ấ</span><span class="s1">t ngờ chưa? </span><span class="s3">🎁</span><span class="s1">&lt;/h1&gt;</span></p>
-<p class="p3"><span class="s1"><span class="Apple-converted-space">    </span>&lt;a href="#" id="funLink"&gt;Nh</span><span class="s2">ấ</span><span class="s1">n vào đây!&lt;/a&gt;</span></p>
-<p class="p3"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="message"&gt;</span><span class="s3">🎉</span><span class="s1"> Bạn vừa nhận được một ni</span><span class="s2">ề</span><span class="s1">m vui b</span><span class="s2">ấ</span><span class="s1">t ngờ...&lt;br&gt;&lt;strong&gt;Ni</span><span class="s2">ề</span><span class="s1">m vui đó chính là: Bạn đã bị m</span><span class="s2">ấ</span><span class="s1">t 50k</span><span class="s3">✨</span><span class="s1">&lt;/strong&gt;&lt;/div&gt;</span></p>
-<p class="p3"><span class="s1"><span class="Apple-converted-space">    </span>&lt;img id="leopardHappy" src="https://media.giphy.com/media/5GoVLqeAOo6PK/giphy.gif" alt="Con báo vui v</span><span class="s2">ẻ</span><span class="s1">"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
-<p class="p5"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script&gt;</span></p>
-<p class="p3"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("funLink").addEventListener("click", function(event) {</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>event.preventDefault();</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById("message").style.display = "block";</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById("leopardHappy").style.display = "block";</span></p>
-<p class="p3"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+<div class="app" id="app">
+
+    <!-- header -->
+    <div class="app-header">
+        <h1><i class="fas fa-chalkboard-teacher"></i> Đọc 2 cùng cô Nana</h1>
+        <span class="sub"><i class="far fa-star"></i> 10 bài</span>
+    </div>
+
+    <!-- thanh tiến độ chung -->
+    <div class="global-progress">
+        <i class="fas fa-flag-checkered" style="color:#b87333;"></i>
+        <div class="bar-bg"><div class="bar-fill" id="globalProgressFill" style="width: 0%;"></div></div>
+        <span class="label" id="globalProgressLabel">0%</span>
+    </div>
+
+    <!-- danh sách bài học (thanh lăn dọc) -->
+    <div class="lesson-scroll">
+        <div class="lesson-grid" id="lessonGrid">
+            <!-- JS render 10 bài -->
+        </div>
+    </div>
+
+    <!-- Nội dung chi tiết bài học (ẩn mặc định) -->
+    <div class="lesson-detail" id="lessonDetail">
+        <div class="empty-lesson">
+            <i class="fas fa-hand-pointer"></i>
+            <p style="font-weight: 450;">Chọn một bài học bên trên</p>
+        </div>
+    </div>
+
+    <div class="footnote">
+        <i class="fas fa-graduation-cap"></i>  Học tiếng Trung mỗi ngày
+    </div>
+</div>
+
+<script>
+(function() {
+    // ======================= DATA =======================
+    // 10 bài, bài 1 và bài 2 có nội dung; Flashcard và Đọc hiểu chỉ hiện khi nhấn vào bài có dữ liệu
+    const LESSONS = {};
+    
+    // Bài 1
+    LESSONS[1] = {
+        title: 'Bài 1: 此地无银三百两',
+        vocab: [
+            { han: '当天', pinyin: 'dàng tiān', meaning: 'ngày hôm đó' },
+            { han: '院子', pinyin: 'yuàn zi', meaning: 'sân vườn' },
+            { han: '挖', pinyin: 'wā', meaning: 'đào' },
+            { han: '坑', pinyin: 'kēng', meaning: 'hố' },
+            { han: '埋', pinyin: 'mái', meaning: 'chôn' },
+            { han: '竖', pinyin: 'shù', meaning: 'dựng' },
+            { han: '牌子', pinyin: 'pái zi', meaning: 'tấm biển' },
+            { han: '忍不住', pinyin: 'rěn bù zhù', meaning: 'không nhịn được' },
+            { han: '偷看', pinyin: 'tōu kàn', meaning: 'lén xem' },
+            { han: '工具', pinyin: 'gōng jù', meaning: 'dụng cụ' },
+            { han: '数', pinyin: 'shǔ', meaning: 'đếm' },
+            { han: '藏', pinyin: 'cáng', meaning: 'giấu' },
+            { han: '暗暗', pinyin: 'àn àn', meaning: 'thầm thì' },
+            { han: '怀疑', pinyin: 'huái yí', meaning: 'nghi ngờ' },
+            { han: '隔壁', pinyin: 'gé bì', meaning: 'bên cạnh' }
+        ],
+        reading: `<p><strong>📖 此地无银三百两</strong></p>
+        <p>从前，有个叫张三的人得到了三百两银子。他从没见过这么多银子，非常怕被人偷走，可又不知道把它们放在哪里才安全。想来想去，终于想出了一个自认为最好的办法。当天夜里，张三在自家的院子里挖了一个深坑，把银子埋了下去。埋好以后还不放心，他又在旁边竖了一个牌子，上边写了七个大字："此地无银三百两。" 这才放心地回去睡大觉了。</p>
+        <p>张三有个邻居叫阿二，夜里听见有人挖坑的声音，觉得很奇怪，忍不住来到张三的院子外边偷看。一看到牌子上的字，阿二就乐了。看张三走后，他赶紧找来工具，偷偷把银子挖出来捧回了家。回到家一数，一共有三百两银子。他高兴极了，马上把银子藏了起来。藏好以后，阿二心中暗暗高兴，可忽然又一想："不行，明天早上如果张三发现银子不见了，一定会首先怀疑我。我得想个办法，不能让他对我产生怀疑。" 于是，阿二赶紧回去，在张三的牌子旁边竖了个牌子，上边也写了七个大字："隔壁阿二不曾偷。"</p>`,
+        questions: [
+            { q: '张三为什么把银子埋起来？', options: ['A. 因为怕被人偷走', 'B. 因为银子太多了', 'C. 因为想试试挖坑'], correct: 0 },
+            { q: '阿二看到牌子后做了什么？', options: ['A. 他偷偷把银子挖出来', 'B. 他告诉了张三', 'C. 他离开了院子'], correct: 0 },
+            { q: '阿二在牌子旁边写了什么？', options: ['A. "此地无银三百两"', 'B. "隔壁阿二不曾偷"', 'C. "张三银子在这里"'], correct: 1 },
+            { q: '张三埋银子时竖的牌子上写的是什么？', options: ['A. 此地无银三百两', 'B. 隔壁阿二不曾偷', 'C. 银子在这里'], correct: 0 },
+            { q: '阿二为什么高兴？', options: ['A. 因为找到了银子', 'B. 因为张三没发现', 'C. 因为他也写了牌子'], correct: 0 },
+            { q: '阿二埋银子后担心什么？', options: ['A. 怕张三怀疑他', 'B. 怕银子丢了', 'C. 怕邻居看见'], correct: 0 },
+            { q: '张三埋银子的地方是？', options: ['A. 院子里', 'B. 屋子内', 'C. 邻居家'], correct: 0 },
+            { q: '阿二用什么工具挖银子？', options: ['A. 工具', 'B. 手', 'C. 棍子'], correct: 0 },
+            { q: '张三一共得了多少银子？', options: ['A. 三百两', 'B. 二百两', 'C. 五百两'], correct: 0 },
+            { q: '故事中阿二是什么身份？', options: ['A. 邻居', 'B. 兄弟', 'C. 朋友'], correct: 0 },
+            { q: '张三为什么怕银子被偷？', options: ['A. 因为从没见过这么多', 'B. 因为院子不安全', 'C. 因为邻居很多'], correct: 0 },
+            { q: '阿二偷看时的心情是？', options: ['A. 奇怪', 'B. 害怕', 'C. 生气'], correct: 0 },
+            { q: '张三埋好银子后做了什么？', options: ['A. 竖了牌子', 'B. 告诉了阿二', 'C. 离开了家'], correct: 0 },
+            { q: '阿二藏好银子后写了什么？', options: ['A. 隔壁阿二不曾偷', 'B. 此地无银三百两', 'C. 谢谢张三'], correct: 0 },
+            { q: '故事中"暗暗"的意思是？', options: ['A. 偷偷地', 'B. 光明正大', 'C. 急忙'], correct: 0 },
+            { q: '阿二"忍不住"是因为？', options: ['A. 好奇', 'B. 害怕', 'C. 生气'], correct: 0 },
+            { q: '张三的牌子写了几个字？', options: ['A. 7个字', 'B. 6个字', 'C. 8个字'], correct: 0 },
+            { q: '阿二的牌子写了几个字？', options: ['A. 7个字', 'B. 6个字', 'C. 8个字'], correct: 0 },
+            { q: '故事发生在什么时间？', options: ['A. 晚上', 'B. 早上', 'C. 中午'], correct: 0 },
+            { q: '张三和阿二的关系是？', options: ['A. 邻居', 'B. 兄弟', 'C. 朋友'], correct: 0 }
+        ]
+    };
+
+    // Bài 2: 塞翁失马
+    LESSONS[2] = {
+        title: 'Bài 2: 塞翁失马',
+        vocab: [
+            { han: '古时候', pinyin: 'gǔ shíhou', meaning: 'thời cổ đại, ngày xưa' },
+            { han: '边塞', pinyin: 'biān sài', meaning: 'biên ải, vùng biên giới' },
+            { han: '养', pinyin: 'yǎng', meaning: 'nuôi' },
+            { han: '匹', pinyin: 'pǐ', meaning: 'con (ngựa)' },
+            { han: '安慰', pinyin: 'ān wèi', meaning: 'an ủi, động viên' },
+            { han: '悲伤', pinyin: 'bēi shāng', meaning: 'buồn bã, đau buồn' },
+            { han: '反而', pinyin: 'fǎn ér', meaning: 'ngược lại, trái lại' },
+            { han: '骏马', pinyin: 'jùn mǎ', meaning: 'ngựa tốt, tuấn mã' },
+            { han: '祝贺', pinyin: 'zhù hè', meaning: 'chúc mừng' },
+            { han: '拼命', pinyin: 'pīn mìng', meaning: 'liều mạng, cố gắng hết sức' },
+            { han: '控制', pinyin: 'kòng zhì', meaning: 'kiểm soát, điều khiển' },
+            { han: '摔', pinyin: 'shuāi', meaning: 'ngã, rơi' },
+            { han: '断', pinyin: 'duàn', meaning: 'gãy, đứt' },
+            { han: '看望', pinyin: 'kàn wàng', meaning: 'thăm hỏi, thăm viếng' },
+            { han: '祸', pinyin: 'huò', meaning: 'họa, tai họa' },
+            { han: '战争', pinyin: 'zhàn zhēng', meaning: 'chiến tranh' },
+            { han: '爆发', pinyin: 'bào fā', meaning: 'bùng nổ, phát sinh' },
+            { han: '年轻力壮', pinyin: 'nián qīng lì zhuàng', meaning: 'trẻ tuổi khỏe mạnh' },
+            { han: '抓', pinyin: 'zhuā', meaning: 'bắt, bắt đi' },
+            { han: '当兵', pinyin: 'dāng bīng', meaning: 'đi lính' },
+            { han: '战场', pinyin: 'zhàn chǎng', meaning: 'chiến trường' },
+            { han: '保', pinyin: 'bǎo', meaning: 'bảo vệ, giữ gìn' },
+            { han: '性命', pinyin: 'xìng mìng', meaning: 'tính mạng, sinh mệnh' },
+            { han: '却', pinyin: 'què', meaning: 'trái lại, ngược lại' },
+            { han: '也许', pinyin: 'yěxǔ', meaning: 'có lẽ' },
+            { han: '疯', pinyin: 'fēng', meaning: 'điên, khùng' },
+            { han: '背', pinyin: 'bēi', meaning: 'lưng' },
+            { han: '福气', pinyin: 'fúqì', meaning: 'có phúc, may mắn' },
+            { han: '因此', pinyin: 'yīncǐ', meaning: 'vì thế, vì vậy' },
+            { han: '平静', pinyin: 'píngjīng', meaning: 'bình an, yên lặng' },
+            { han: '便有', pinyin: 'biànyǒu', meaning: 'bèn có' },
+            { han: '绝对', pinyin: 'juéduì', meaning: 'tuyệt đối' }
+        ],
+        reading: `<p><strong>📖 塞翁失马</strong></p>
+        <p>古时候，在北方的边塞住着一个老人。一天，他养的一匹马不见了，找了好久也没有找到，邻居们都来安慰他。没想到老人却一点儿不着急，也不悲伤，反而说："可能是好事呢！"</p>
+        <p>过了几个月，那匹丢了的马又回来了，而且后面还跟着一匹骏马。邻居们都来祝贺，可是老人并没有表现出特别高兴的样子，说："不必太高兴，这也许是件坏事呢！"</p>
+        <p>几天后，老人的儿子出去骑马的时候，不知道为什么，马好像疯了一样，拼命地跑。儿子控制不了，从马背上摔了下来，结果把腿摔断了。邻居们听说了，都来看望他的儿子，并且安慰老人。老人说："谢谢你们。但我是这样想的：虽然这是件祸事，但说不定又会给我们带来福气呢！"</p>
+        <p>不久，战争爆发了，年轻力壮的人都被抓去当兵，老人的儿子因为腿上有伤，就不用上战场了，他因此保住了一条性命。从那儿以后，父子俩过上了平静的生活。</p>
+        <p>后来，便有了"塞翁失马，安知非福"的说法。意思是说边塞上的老人丢了一匹马，怎么知道它不是好事呢？很多时候就是这样，没有绝对的好事，也没有绝对的坏事。</p>`,
+        questions: [
+            { q: '老人丢了一匹马后，邻居们来做什么？', options: ['A. 来安慰他', 'B. 来祝贺他', 'C. 来帮他找马'], correct: 0 },
+            { q: '老人丢马后的态度是什么？', options: ['A. 很着急', 'B. 不着急，反而说可能是好事', 'C. 非常悲伤'], correct: 1 },
+            { q: '过了几个月，丢了的马怎么样了？', options: ['A. 没有再回来', 'B. 回来了，还带着一匹骏马', 'C. 死了'], correct: 1 },
+            { q: '邻居们来祝贺时，老人的态度是什么？', options: ['A. 很高兴', 'B. 没有特别高兴，说也许是坏事', 'C. 很生气'], correct: 1 },
+            { q: '老人的儿子从马背上摔下来后怎么样？', options: ['A. 没事', 'B. 把腿摔断了', 'C. 摔死了'], correct: 1 },
+            { q: '战争爆发后，谁被抓住当兵？', options: ['A. 老人', 'B. 年轻力壮的人', 'C. 所有人'], correct: 1 },
+            { q: '为什么老人的儿子不用去当兵？', options: ['A. 因为他太年轻', 'B. 因为他腿上有伤', 'C. 因为他有骏马'], correct: 1 },
+            { q: '老人觉得丢马是好事还是坏事？', options: ['A. 绝对是坏事', 'B. 可能是好事', 'C. 绝对是好事'], correct: 1 },
+            { q: '"塞翁失马，安知非福"的意思是？', options: ['A. 丢了马是坏事', 'B. 丢马怎么知道不是好事呢', 'C. 马一定会回来'], correct: 1 },
+            { q: '老人住在什么地方？', options: ['A. 南方', 'B. 北方的边塞', 'C. 城市里'], correct: 1 },
+            { q: '老人养的马有几匹？', options: ['A. 两匹', 'B. 一匹', 'C. 三匹'], correct: 1 },
+            { q: '老人的儿子骑马时发生了什么事？', options: ['A. 马跑得很快', 'B. 马疯了，他摔了下来', 'C. 马不见了'], correct: 1 },
+            { q: '故事的结尾告诉我们什么？', options: ['A. 好事永远是好事', 'B. 坏事永远是坏事', 'C. 没有绝对的好事，也没有绝对的坏事'], correct: 2 },
+            { q: '老人最后和谁过上了平静的生活？', options: ['A. 邻居', 'B. 儿子', 'C. 朋友'], correct: 1 }
+        ]
+    };
+
+    // bài 3-10 để trống
+    for (let i = 3; i <= 10; i++) {
+        LESSONS[i] = null;
+    }
+
+    // ======================= STATE =======================
+    let currentLessonIdx = 1;
+    let currentCardIndex = 0;
+    let shuffledVocab = [];
+    let vocabData = [];
+    let isFlipped = false;
+
+    // DOM
+    const lessonGrid = document.getElementById('lessonGrid');
+    const lessonDetail = document.getElementById('lessonDetail');
+    const globalFill = document.getElementById('globalProgressFill');
+    const globalLabel = document.getElementById('globalProgressLabel');
+
+    // ======================= RENDER DANH SÁCH BÀI =======================
+    function renderLessonList() {
+        lessonGrid.innerHTML = '';
+        for (let i = 1; i <= 10; i++) {
+            const btn = document.createElement('button');
+            btn.className = `lesson-btn ${i === currentLessonIdx ? 'active' : ''}`;
+            btn.dataset.index = i;
+            const hasContent = LESSONS[i] !== null;
+            btn.innerHTML = `
+                <i class="fas ${hasContent ? 'fa-book-open' : 'fa-lock'}"></i>
+                <span>Bài ${i}</span>
+                ${hasContent ? '<span class="badge-free"><i class="far fa-check-circle"></i></span>' : '<span class="badge-free" style="background:#d6cbc1;">sắp ra</span>'}
+            `;
+            btn.addEventListener('click', function() {
+                const idx = parseInt(this.dataset.index);
+                selectLesson(idx);
+            });
+            lessonGrid.appendChild(btn);
+        }
+    }
+
+    // ======================= CHỌN BÀI =======================
+    function selectLesson(idx) {
+        currentLessonIdx = idx;
+        // highlight
+        document.querySelectorAll('.lesson-btn').forEach(b => {
+            b.classList.toggle('active', parseInt(b.dataset.index) === idx);
+        });
+        renderLessonDetail(idx);
+        // cập nhật progress
+        const progress = Math.min(100, Math.round((idx / 10) * 100));
+        globalFill.style.width = progress + '%';
+        globalLabel.textContent = progress + '%';
+    }
+
+    // ======================= RENDER CHI TIẾT BÀI =======================
+    function renderLessonDetail(idx) {
+        const lesson = LESSONS[idx];
+        const detail = document.getElementById('lessonDetail');
+        
+        if (!lesson) {
+            // bài trống
+            detail.classList.add('visible');
+            detail.innerHTML = `
+                <div class="empty-lesson">
+                    <i class="fas fa-book"></i>
+                    <p><strong>Bài ${idx}</strong> đang được cô Nana chuẩn bị 🌱</p>
+                    <p style="font-size: 14px; margin-top: 6px;">Hãy quay lại sau nhé!</p>
+                </div>
+            `;
+            return;
+        }
+
+        // bài có nội dung
+        detail.classList.add('visible');
+        vocabData = lesson.vocab;
+        shuffledVocab = [...vocabData];
+        currentCardIndex = 0;
+        isFlipped = false;
+
+        detail.innerHTML = `
+            <div class="detail-tabs">
+                <button class="detail-tab active" data-tab="flashcard"><i class="fas fa-layer-group"></i> Flashcard</button>
+                <button class="detail-tab" data-tab="reading"><i class="fas fa-align-left"></i> Đọc hiểu</button>
+            </div>
+            <div id="detailFlashcard" class="detail-content">
+                <div class="flashcard-box">
+                    <div class="card-flipper" id="cardFlipper">
+                        <div class="card-flipper-inner" id="cardInner">
+                            <div class="card-face card-front">
+                                <div class="han" id="cardHan">${vocabData[0].han}</div>
+                                <div class="card-hint"><i class="fas fa-undo-alt"></i>  chạm để lật</div>
+                            </div>
+                            <div class="card-face card-back">
+                                <div class="pinyin" id="cardPinyin">${vocabData[0].pinyin}</div>
+                                <div class="meaning" id="cardMeaning">${vocabData[0].meaning}</div>
+                                <div class="card-hint"><i class="fas fa-undo-alt"></i>  chạm để lật</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-controls">
+                        <button id="prevCard"><i class="fas fa-chevron-left"></i> Trước</button>
+                        <button id="flipCardBtn"><i class="fas fa-sync"></i> Lật</button>
+                        <button id="nextCard">Sau <i class="fas fa-chevron-right"></i></button>
+                        <button id="shuffleCardBtn"><i class="fas fa-random"></i> Xáo</button>
+                    </div>
+                    <div class="vocab-strip" id="vocabStrip">
+                        ${vocabData.map((v, i) => `<span class="vocab-chip ${i === 0 ? 'active-chip' : ''}" data-idx="${i}">${v.han}</span>`).join('')}
+                    </div>
+                </div>
+            </div>
+            <div id="detailReading" class="detail-content hidden">
+                <div class="reading-box">
+                    <div class="reading-text">${lesson.reading}</div>
+                    <div id="questionsContainer">
+                        ${lesson.questions.map((q, index) => `
+                            <div class="question-block" data-qidx="${index}">
+                                <p>${index+1}. ${q.q}</p>
+                                ${q.options.map((opt, oi) => `
+                                    <label data-option="${oi}">
+                                        <input type="radio" name="q${index}" value="${oi}">
+                                        <span>${opt}</span>
+                                    </label>
+                                `).join('')}
+                                <div class="correct-answer" id="answerFeedback${index}"></div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="reading-actions">
+                        <button class="btn-reset" id="resetReadingBtn"><i class="fas fa-undo-alt"></i> Làm lại</button>
+                    </div>
+                    <div class="feedback-area" id="feedbackArea">💡 Chọn đáp án từng câu, hệ thống sẽ chấm ngay.</div>
+                </div>
+            </div>
+        `;
+
+        // ===== TABS =====
+        document.querySelectorAll('.detail-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.detail-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                const target = this.dataset.tab;
+                document.getElementById('detailFlashcard').classList.toggle('hidden', target !== 'flashcard');
+                document.getElementById('detailReading').classList.toggle('hidden', target !== 'reading');
+                // reset flip khi chuyển tab
+                if (target === 'flashcard') {
+                    document.getElementById('cardInner').classList.remove('flipped');
+                    isFlipped = false;
+                }
+            });
+        });
+
+        // ===== FLIPCARD =====
+        const cardInner = document.getElementById('cardInner');
+        const cardHan = document.getElementById('cardHan');
+        const cardPinyin = document.getElementById('cardPinyin');
+        const cardMeaning = document.getElementById('cardMeaning');
+        const flipper = document.getElementById('cardFlipper');
+        const flipBtn = document.getElementById('flipCardBtn');
+        const prevBtn = document.getElementById('prevCard');
+        const nextBtn = document.getElementById('nextCard');
+        const shuffleBtn = document.getElementById('shuffleCardBtn');
+        const vocabChips = document.querySelectorAll('.vocab-chip');
+
+        function renderCard(index) {
+            const item = shuffledVocab[index];
+            if (item) {
+                cardHan.textContent = item.han;
+                cardPinyin.textContent = item.pinyin;
+                cardMeaning.textContent = item.meaning;
+                // reset flip
+                cardInner.classList.remove('flipped');
+                isFlipped = false;
+                // highlight chip
+                vocabChips.forEach((chip, i) => {
+                    chip.classList.toggle('active-chip', i === index);
+                });
+            }
+        }
+
+        // Lật thẻ
+        function flipCard() {
+            isFlipped = !isFlipped;
+            cardInner.classList.toggle('flipped', isFlipped);
+        }
+
+        // Sự kiện lật
+        flipper.addEventListener('click', flipCard);
+        flipBtn.addEventListener('click', flipCard);
+
+        prevBtn.addEventListener('click', function() {
+            currentCardIndex = (currentCardIndex - 1 + shuffledVocab.length) % shuffledVocab.length;
+            renderCard(currentCardIndex);
+        });
+        nextBtn.addEventListener('click', function() {
+            currentCardIndex = (currentCardIndex + 1) % shuffledVocab.length;
+            renderCard(currentCardIndex);
+        });
+        shuffleBtn.addEventListener('click', function() {
+            shuffledVocab = shuffleArray([...vocabData]);
+            currentCardIndex = 0;
+            renderCard(currentCardIndex);
+            // cập nhật vocab strip
+            const strip = document.getElementById('vocabStrip');
+            strip.innerHTML = shuffledVocab.map((v, i) => 
+                `<span class="vocab-chip ${i === 0 ? 'active-chip' : ''}" data-idx="${i}">${v.han}</span>`
+            ).join('');
+            // gắn lại sự kiện cho chip
+            document.querySelectorAll('.vocab-chip').forEach(chip => {
+                chip.addEventListener('click', function() {
+                    const idx = parseInt(this.dataset.idx);
+                    currentCardIndex = idx;
+                    renderCard(idx);
+                });
+            });
+        });
+
+        // Click vào chip để chuyển
+        document.querySelectorAll('.vocab-chip').forEach(chip => {
+            chip.addEventListener('click', function() {
+                const idx = parseInt(this.dataset.idx);
+                currentCardIndex = idx;
+                renderCard(idx);
+            });
+        });
+
+        // ===== ĐỌC HIỂU =====
+        const resetBtn = document.getElementById('resetReadingBtn');
+        const feedback = document.getElementById('feedbackArea');
+
+        // Chấm ngay khi chọn đáp án của từng câu.
+        lesson.questions.forEach((q, idx) => {
+            const radios = document.querySelectorAll(`input[name="q${idx}"]`);
+
+            radios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const selected = parseInt(this.value);
+                    const questionBlock = this.closest('.question-block');
+                    const labels = questionBlock.querySelectorAll('label');
+                    const answerFeedback = document.getElementById(`answerFeedback${idx}`);
+
+                    // Xóa trạng thái cũ của các đáp án.
+                    labels.forEach(label => {
+                        label.classList.remove('answer-correct', 'answer-wrong');
+                    });
+
+                    // Đáp án đã chọn:
+                    // - đúng -> xanh
+                    // - sai -> đỏ
+                    const selectedLabel = this.closest('label');
+                    if (selected === q.correct) {
+                        selectedLabel.classList.add('answer-correct');
+                        answerFeedback.className = 'correct-answer is-correct';
+                        answerFeedback.textContent = '✓ Chính xác!';
+                    } else {
+                        selectedLabel.classList.add('answer-wrong');
+                        answerFeedback.className = 'correct-answer';
+                        answerFeedback.textContent = `✗ Chưa đúng. Đáp án đúng: ${q.options[q.correct]}`;
+                    }
+
+                    questionBlock.classList.add('answered');
+                });
+            });
+        });
+
+        // Làm lại toàn bộ bài đọc hiểu.
+        resetBtn.addEventListener('click', function() {
+            document.querySelectorAll('.question-block').forEach(questionBlock => {
+                questionBlock.classList.remove('answered');
+
+                questionBlock.querySelectorAll('input[type="radio"]').forEach(radio => {
+                    radio.checked = false;
+                });
+
+                questionBlock.querySelectorAll('label').forEach(label => {
+                    label.classList.remove('answer-correct', 'answer-wrong');
+                });
+            });
+
+            document.querySelectorAll('.correct-answer').forEach(box => {
+                box.className = 'correct-answer';
+                box.textContent = '';
+            });
+
+            feedback.textContent = '🔄 Đã làm lại. Chọn đáp án từng câu để được chấm ngay.';
+        });
+
+        // khởi tạo card
+        renderCard(0);
+    }
+
+    // ======================= HELPER =======================
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    // ======================= KHỞI ĐỘNG =======================
+    renderLessonList();
+    // Không tự động mở Bài 1.
+    // Flashcard và Đọc hiểu chỉ xuất hiện sau khi người dùng nhấn vào bài có dữ liệu.
+
+})();
+</script>
 </body>
 </html>
