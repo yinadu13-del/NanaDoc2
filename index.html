@@ -841,8 +841,47 @@
         ]
     };
 
+    // Bài 5
+    LESSONS[5] = {
+        title: 'Bài 5: 请假的理由',
+        vocab: [
+            { han: '请假', pinyin: 'qǐng jià', meaning: 'xin nghỉ phép' },
+            { han: '理由', pinyin: 'lǐ yóu', meaning: 'lý do' },
+            { han: '旷课', pinyin: 'kuàng kè', meaning: 'cúp học, trốn học' },
+            { han: '病毒', pinyin: 'bìng dú', meaning: 'virus' },
+            { han: '袜子', pinyin: 'wà zi', meaning: 'tất, vớ' },
+            { han: '算命', pinyin: 'suàn mìng', meaning: 'xem bói' },
+            { han: '难', pinyin: 'nàn', meaning: 'tai nạn, rủi ro' },
+            { han: '呆', pinyin: 'dāi', meaning: 'ngây ra, ở lại' },
+            { han: '迷信', pinyin: 'mí xìn', meaning: 'mê tín' },
+            { han: '准', pinyin: 'zhǔn', meaning: 'chuẩn, chính xác' },
+            { han: '抢', pinyin: 'qiǎng', meaning: 'cướp, giành' },
+            { han: '宝贝', pinyin: 'bǎo bèi', meaning: 'bảo bối, cục cưng' },
+            { han: '撞', pinyin: 'zhuàng', meaning: 'đụng, va chạm' },
+            { han: '花盆', pinyin: 'huā pén', meaning: 'chậu hoa' },
+            { han: '砸', pinyin: 'zá', meaning: 'đập, rơi trúng' },
+            { han: '某', pinyin: 'mǒu', meaning: 'nào đó' },
+            { han: '淘气', pinyin: 'táo qì', meaning: 'nghịch ngợm' },
+            { han: '关切', pinyin: 'guān qiè', meaning: 'quan tâm sâu sắc' },
+            { han: '一溜烟', pinyin: 'yī liù yān', meaning: 'loáng một cái, chạy biến' },
+            { han: '万一', pinyin: 'wàn yī', meaning: 'nhỡ đâu, vạn nhất' },
+            { han: '严重', pinyin: 'yán zhòng', meaning: 'nghiêm trọng' },
+            { han: '家长', pinyin: 'jiā zhǎng', meaning: 'phụ huynh' },
+            { han: '冷饮', pinyin: 'lěng yǐn', meaning: 'đồ uống lạnh' },
+            { han: '乐呵呵', pinyin: 'lè hē hē', meaning: 'vui vẻ, cười hả hê' },
+            { han: '冰激凌', pinyin: 'bīng jī líng', meaning: 'kem' }
+        ],
+        reading: '<p><strong>📖 请假的理由</strong></p><p>有一天，某同学非常淘气，想找个理由请假，其实是为了旷课去吃冰激凌和冷饮。他告诉老师自己感染了严重的病毒。老师非常关切，马上联系了家长。</p><p>某同学一溜烟跑上街。他看到一个算命的，因为有些迷信，就去问问。算命的说得很准：“你今天有大难，最好呆在家里。” 某同学不信，继续往前走。忽然，有人抢了他的“宝贝”玩具。他拼命跑去追，结果撞到了墙上，楼上掉下一个花盆，差点砸到他的袜子！他吓坏了，心想：“万一砸到头就太严重了！”最后，家长找到了他，他只好乐呵呵地认错，再也不敢旷课了。</p>',
+        questions: [
+            { q: '某同学为什么要请假？', options: ['A. 因为真的生病了', 'B. 为了旷课去吃冰激凌', 'C. 为了去看算命'], correct: 1 },
+            { q: '算命的人让他怎么做？', options: ['A. 去吃冷饮', 'B. 呆在家里', 'C. 去抢玩具'], correct: 1 },
+            { q: '某同学差点被什么砸到？', options: ['A. 花盆', 'B. 病毒', 'C. 冰激凌'], correct: 0 },
+            { q: '老师听了请假理由后做了什么？', options: ['A. 给他买冷饮', 'B. 联系了家长', 'C. 乐呵呵地笑了'], correct: 1 }
+        ]
+    };
+
     // Unlock up to lesson 10
-    for (let i = 5; i <= 10; i++) {
+    for (let i = 6; i <= 10; i++) {
         LESSONS[i] = null;
     }
 
