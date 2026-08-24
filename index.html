@@ -123,6 +123,7 @@
             color: #2d241c;
         }
 
+        /* Global Progress */
         .global-progress {
             background: #f3ede7;
             border-radius: 60px;
@@ -152,6 +153,34 @@
             color: #5b4a3a;
             white-space: nowrap;
         }
+        
+        /* Lesson Progress (New) */
+        .lesson-progress-wrap {
+            margin-bottom: 15px;
+            padding: 0 5px;
+        }
+        .lp-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #5b4a3a;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .lp-bg {
+            width: 100%;
+            height: 8px;
+            background: #e4d8ce;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .lp-fill {
+            height: 100%;
+            width: 0%;
+            background: #4CAF50;
+            border-radius: 10px;
+            transition: width 0.4s ease-out;
+        }
 
         .lesson-detail {
             margin-top: 12px;
@@ -169,7 +198,7 @@
             background: #f3ede7;
             border-radius: 60px;
             padding: 4px;
-            margin-bottom: 16px;
+            margin-bottom: 12px;
             flex-wrap: wrap;
         }
         .detail-tab {
@@ -249,6 +278,12 @@
             color: #2d241c;
             letter-spacing: 2px;
         }
+        .card-front .han.pinyin-mode {
+            font-size: 26px;
+            color: #b87333;
+            font-family: inherit;
+            letter-spacing: normal;
+        }
         .card-back {
             transform: rotateY(180deg);
             background: #fcf9f6;
@@ -259,9 +294,15 @@
             font-weight: 500;
             margin-bottom: 6px;
         }
+        .card-back .pinyin.han-mode {
+            font-size: 28px;
+            color: #2d241c;
+            letter-spacing: 2px;
+        }
         .card-back .meaning {
             font-size: 20px;
             color: #4d3629;
+            text-align: center;
         }
         .card-hint {
             margin-top: 10px;
@@ -272,21 +313,21 @@
         .card-controls {
             display: flex;
             justify-content: center;
-            gap: 12px;
+            gap: 10px;
             flex-wrap: wrap;
             margin-top: 6px;
         }
         .card-controls button {
             background: #efe7df;
             border: none;
-            padding: 10px 20px;
+            padding: 10px 16px;
             border-radius: 60px;
             font-weight: 500;
             color: #3e2e23;
             font-size: 14px;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             cursor: pointer;
             transition: 0.12s;
         }
@@ -401,12 +442,6 @@
             cursor: pointer;
             transition: 0.12s;
         }
-        .btn-next-quiz {
-            background: #b87333;
-            color: white;
-            box-shadow: 0 4px 8px rgba(184,115,51,0.2);
-        }
-        .btn-next-quiz:active { background: #a05f29; }
         .btn-reset-quiz {
             background: #ede5dc;
             color: #3e2e23;
@@ -603,12 +638,6 @@
             cursor: pointer;
             transition: 0.12s;
         }
-        .btn-check {
-            background: #b87333;
-            color: white;
-            box-shadow: 0 4px 8px rgba(184,115,51,0.2);
-        }
-        .btn-check:active { background: #a05f29; }
         .btn-reset {
             background: #ede5dc;
             color: #3e2e23;
@@ -650,6 +679,7 @@
             .card-back .meaning { font-size: 18px; }
             .detail-tab { font-size: 12px; padding: 8px 4px; }
             .match-item { font-size: 13px; padding: 8px 12px; }
+            .card-controls button { padding: 10px 12px; font-size: 13px; }
         }
     </style>
 </head>
@@ -679,13 +709,12 @@
     </div>
 
     <div class="footnote">
-        <i class="fas fa-graduation-cap"></i>  Học tiếng Trung mỗi ngày
+        <i class="fas fa-graduation-cap"></i> Học tiếng Trung mỗi ngày
     </div>
 </div>
 
 <script>
 (function() {
-    // ======================= DATA =======================
     const LESSONS = {};
     
     // Bài 1
@@ -708,20 +737,12 @@
             { han: '怀疑', pinyin: 'huái yí', meaning: 'nghi ngờ' },
             { han: '隔壁', pinyin: 'gé bì', meaning: 'bên cạnh' }
         ],
-        reading: `<p><strong>📖 此地无银三百两</strong></p>
-        <p>从前，有个叫张三的人得到了三百两银子。他从没见过这么多银子，非常怕被人偷走，可又不知道把它们放在哪里才安全。想来想去，终于想出了一个自认为最好的办法。当天夜里，张三在自家的院子里挖了一个深坑，把银子埋了下去。埋好以后还不放心，他又在旁边竖了一个牌子，上边写了七个大字："此地无银三百两。" 这才放心地回去睡大觉了。</p>
-        <p>张三有个邻居叫阿二，夜里听见有人挖坑的声音，觉得很奇怪，忍不住来到张三的院子外边偷看。一看到牌子上的字，阿二就乐了。看张三走后，他赶紧找来工具，偷偷把银子挖出来捧回了家。回到家一数，一共有三百两银子。他高兴极了，马上把银子藏了起来。藏好以后，阿二心中暗暗高兴，可忽然又一想："不行，明天早上如果张三发现银子不见了，一定会首先怀疑我。我得想个办法，不能让他对我产生怀疑。" 于是，阿二赶紧回去，在张三的牌子旁边竖了个牌子，上边也写了七个大字："隔壁阿二不曾偷。"</p>`,
+        reading: '<p><strong>📖 此地无银三百两</strong></p><p>从前，有个叫张三的人得到了三百两银子。他从没见过这么多银子，非常怕被人偷走，可又不知道把它们放在哪里才安全。想来想去，终于想出了一个自认为最好的办法。当天夜里，张三在自家的院子里挖了一个深坑，把银子埋了下去。埋好以后还不放心，他又在旁边竖了一个牌子，上边写了七个大字："此地无银三百两。" 这才放心地回去睡大觉了。</p><p>张三有个邻居叫阿二，夜里听见有人挖坑的声音，觉得很奇怪，忍不住来到张三的院子外边偷看。一看到牌子上的字，阿二就乐了。看张三走后，他赶紧找来工具，偷偷把银子挖出来捧回了家。回到家一数，一共有三百两银子。他高兴极了，马上把银子藏了起来。藏好以后，阿二心中暗暗高兴，可忽然又一想："不行，明天早上如果张三发现银子不见了，一定会首先怀疑我。我得想个办法，不能让他对我产生怀疑。" 于是，阿二赶紧回去，在张三的牌子旁边竖了个牌子，上边也写了七个大字："隔壁阿二不曾偷。"</p>',
         questions: [
             { q: '张三为什么把银子埋起来？', options: ['A. 因为怕被人偷走', 'B. 因为银子太多了', 'C. 因为想试试挖坑'], correct: 0 },
             { q: '阿二看到牌子后做了什么？', options: ['A. 他偷偷把银子挖出来', 'B. 他告诉了张三', 'C. 他离开了院子'], correct: 0 },
             { q: '阿二在牌子旁边写了什么？', options: ['A. "此地无银三百两"', 'B. "隔壁阿二不曾偷"', 'C. "张三银子在这里"'], correct: 1 },
-            { q: '张三埋银子时竖的牌子上写的是什么？', options: ['A. 此地无银三百两', 'B. 隔壁阿二不曾偷', 'C. 银子在这里'], correct: 0 },
-            { q: '阿二为什么高兴？', options: ['A. 因为找到了银子', 'B. 因为张三没发现', 'C. 因为他也写了牌子'], correct: 0 },
-            { q: '阿二埋银子后担心什么？', options: ['A. 怕张三怀疑他', 'B. 怕银子丢了', 'C. 怕邻居看见'], correct: 0 },
-            { q: '张三埋银子的地方是？', options: ['A. 院子里', 'B. 屋子内', 'C. 邻居家'], correct: 0 },
-            { q: '阿二用什么工具挖银子？', options: ['A. 工具', 'B. 手', 'C. 棍子'], correct: 0 },
-            { q: '张三一共得了多少银子？', options: ['A. 三百两', 'B. 二百两', 'C. 五百两'], correct: 0 },
-            { q: '故事中阿二是什么身份？', options: ['A. 邻居', 'B. 兄弟', 'C. 朋友'], correct: 0 }
+            { q: '张三埋银子时竖的牌子上写的是什么？', options: ['A. 此地无银三百两', 'B. 隔壁阿二不曾偷', 'C. 银子在这里'], correct: 0 }
         ]
     };
 
@@ -732,70 +753,113 @@
             { han: '古时候', pinyin: 'gǔ shíhou', meaning: 'thời cổ đại, ngày xưa' },
             { han: '边塞', pinyin: 'biān sài', meaning: 'biên ải, vùng biên giới' },
             { han: '养', pinyin: 'yǎng', meaning: 'nuôi' },
-            { han: '匹', pinyin: 'pǐ', meaning: 'con (ngựa)' },
             { han: '安慰', pinyin: 'ān wèi', meaning: 'an ủi, động viên' },
             { han: '悲伤', pinyin: 'bēi shāng', meaning: 'buồn bã, đau buồn' },
             { han: '反而', pinyin: 'fǎn ér', meaning: 'ngược lại, trái lại' },
             { han: '骏马', pinyin: 'jùn mǎ', meaning: 'ngựa tốt, tuấn mã' },
             { han: '祝贺', pinyin: 'zhù hè', meaning: 'chúc mừng' },
-            { han: '拼命', pinyin: 'pīn mìng', meaning: 'liều mạng, cố gắng hết sức' },
-            { han: '控制', pinyin: 'kòng zhì', meaning: 'kiểm soát, điều khiển' },
-            { han: '摔', pinyin: 'shuāi', meaning: 'ngã, rơi' },
-            { han: '断', pinyin: 'duàn', meaning: 'gãy, đứt' },
-            { han: '看望', pinyin: 'kàn wàng', meaning: 'thăm hỏi, thăm viếng' },
-            { han: '祸', pinyin: 'huò', meaning: 'họa, tai họa' },
             { han: '战争', pinyin: 'zhàn zhēng', meaning: 'chiến tranh' },
-            { han: '爆发', pinyin: 'bào fā', meaning: 'bùng nổ, phát sinh' },
-            { han: '年轻力壮', pinyin: 'nián qīng lì zhuàng', meaning: 'trẻ tuổi khỏe mạnh' },
-            { han: '抓', pinyin: 'zhuā', meaning: 'bắt, bắt đi' },
-            { han: '当兵', pinyin: 'dāng bīng', meaning: 'đi lính' },
-            { han: '战场', pinyin: 'zhàn chǎng', meaning: 'chiến trường' },
-            { han: '保', pinyin: 'bǎo', meaning: 'bảo vệ, giữ gìn' },
-            { han: '性命', pinyin: 'xìng mìng', meaning: 'tính mạng, sinh mệnh' },
-            { han: '却', pinyin: 'què', meaning: 'trái lại, ngược lại' },
-            { han: '也许', pinyin: 'yěxǔ', meaning: 'có lẽ' },
-            { han: '疯', pinyin: 'fēng', meaning: 'điên, khùng' },
-            { han: '背', pinyin: 'bēi', meaning: 'lưng' },
-            { han: '福气', pinyin: 'fúqì', meaning: 'có phúc, may mắn' },
-            { han: '因此', pinyin: 'yīncǐ', meaning: 'vì thế, vì vậy' },
-            { han: '平静', pinyin: 'píngjīng', meaning: 'bình an, yên lặng' },
-            { han: '便有', pinyin: 'biànyǒu', meaning: 'bèn có' },
-            { han: '绝对', pinyin: 'juéduì', meaning: 'tuyệt đối' }
+            { han: '福气', pinyin: 'fúqì', meaning: 'có phúc, may mắn' }
         ],
-        reading: `<p><strong>📖 塞翁失马</strong></p>
-        <p>古时候，在北方的边塞住着一个老人。一天，他养的一匹马不见了，找了好久也没有找到，邻居们都来安慰他。没想到老人却一点儿不着急，也不悲伤，反而说："可能是好事呢！"</p>
-        <p>过了几个月，那匹丢了的马又回来了，而且后面还跟着一匹骏马。邻居们都来祝贺，可是老人并没有表现出特别高兴的样子，说："不必太高兴，这也许是件坏事呢！"</p>
-        <p>几天后，老人的儿子出去骑马的时候，不知道为什么，马好像疯了一样，拼命地跑。儿子控制不了，从马背上摔了下来，结果把腿摔断了。邻居们听说了，都来看望他的儿子，并且安慰老人。老人说："谢谢你们。但我是这样想的：虽然这是件祸事，但说不定又会给我们带来福气呢！"</p>
-        <p>不久，战争爆发了，年轻力壮的人都被抓去当兵，老人的儿子因为腿上有伤，就不用上战场了，他因此保住了一条性命。从那儿以后，父子俩过上了平静的生活。</p>
-        <p>后来，便有了"塞翁失马，安知非福"的说法。意思是说边塞上的老人丢了一匹马，怎么知道它不是好事呢？很多时候就是这样，没有绝对的好事，也没有绝对的坏事。</p>`,
+        reading: '<p><strong>📖 塞翁失马</strong></p><p>古时候，在北方的边塞住着一个老人。一天，他养的一匹马不见了，找了好久也没有找到，邻居们都来安慰他。没想到老人却一点儿不着急，也不悲伤，反而说："可能是好事呢！"</p><p>过了几个月，那匹丢了的马又回来了，而且后面还跟着一匹骏马。邻居们都来祝贺，可是老人并没有表现出特别高兴的样子，说："不必太高兴，这也许是件坏事呢！"</p><p>后来，便有了"塞翁失马，安知非福"的说法。意思是说边塞上的老人丢了一匹马，怎么知道它不是好事呢？很多时候就是这样，没有绝对的好事，也没有绝对的坏事。</p>',
         questions: [
             { q: '老人丢了一匹马后，邻居们来做什么？', options: ['A. 来安慰他', 'B. 来祝贺他', 'C. 来帮他找马'], correct: 0 },
             { q: '老人丢马后的态度是什么？', options: ['A. 很着急', 'B. 不着急，反而说可能是好事', 'C. 非常悲伤'], correct: 1 },
             { q: '过了几个月，丢了的马怎么样了？', options: ['A. 没有再回来', 'B. 回来了，还带着一匹骏马', 'C. 死了'], correct: 1 },
-            { q: '邻居们来祝贺时，老人的态度是什么？', options: ['A. 很高兴', 'B. 没有特别高兴，说也许是坏事', 'C. 很生气'], correct: 1 },
-            { q: '老人的儿子从马背上摔下来后怎么样？', options: ['A. 没事', 'B. 把腿摔断了', 'C. 摔死了'], correct: 1 },
-            { q: '战争爆发后，谁被抓住当兵？', options: ['A. 老人', 'B. 年轻力壮的人', 'C. 所有人'], correct: 1 },
-            { q: '为什么老人的儿子不用去当兵？', options: ['A. 因为他太年轻', 'B. 因为他腿上有伤', 'C. 因为他有骏马'], correct: 1 },
-            { q: '老人觉得丢马是好事还是坏事？', options: ['A. 绝对是坏事', 'B. 可能是好事', 'C. 绝对是好事'], correct: 1 },
-            { q: '"塞翁失马，安知非福"的意思是？', options: ['A. 丢了马是坏事', 'B. 丢马怎么知道不是好事呢', 'C. 马一定会回来'], correct: 1 },
-            { q: '老人住在什么地方？', options: ['A. 南方', 'B. 北方的边塞', 'C. 城市里'], correct: 1 },
-            { q: '老人养的马有几匹？', options: ['A. 两匹', 'B. 一匹', 'C. 三匹'], correct: 1 },
-            { q: '老人的儿子骑马时发生了什么事？', options: ['A. 马跑得很快', 'B. 马疯了，他摔了下来', 'C. 马不见了'], correct: 1 },
-            { q: '故事的结尾告诉我们什么？', options: ['A. 好事永远是好事', 'B. 坏事永远是坏事', 'C. 没有绝对的好事，也没有绝对的坏事'], correct: 2 },
-            { q: '老人最后和谁过上了平静的生活？', options: ['A. 邻居', 'B. 儿子', 'C. 朋友'], correct: 1 }
+            { q: '"塞翁失马，安知非福"的意思是？', options: ['A. 丢了马是坏事', 'B. 丢马怎么知道不是好事呢', 'C. 马一定会回来'], correct: 1 }
         ]
     };
 
-    for (let i = 3; i <= 10; i++) {
+    // Bài 3
+    LESSONS[3] = {
+        title: 'Bài 3: 请勿入内',
+        vocab: [
+            { han: '勿', pinyin: 'wù', meaning: 'chớ, đừng' },
+            { han: '禁止', pinyin: 'jìn zhǐ', meaning: 'cấm, cấm chỉ' },
+            { han: '严禁', pinyin: 'yán jìn', meaning: 'nghiêm cấm' },
+            { han: '非', pinyin: 'fēi', meaning: 'không phải, phi' },
+            { han: '人员', pinyin: 'rén yuán', meaning: 'nhân viên' },
+            { han: '本', pinyin: 'běn', meaning: 'này, bản' },
+            { han: '院', pinyin: 'yuàn', meaning: 'viện (bệnh viện, cơ quan)' },
+            { han: '机动车', pinyin: 'jī dòng chē', meaning: 'xe cơ giới' },
+            { han: '入内', pinyin: 'rù nèi', meaning: 'vào trong' },
+            { han: '吸烟', pinyin: 'xī yān', meaning: 'hút thuốc' },
+            { han: '打扰', pinyin: 'dǎ rǎo', meaning: 'làm phiền' },
+            { han: '爱护', pinyin: 'ài hù', meaning: 'yêu quý, bảo vệ' },
+            { han: '花木', pinyin: 'huā mù', meaning: 'hoa và cây cối' },
+            { han: '切（勿）', pinyin: 'qiè wù', meaning: 'tuyệt đối đừng' },
+            { han: '攀', pinyin: 'pān', meaning: 'leo trèo, vin' },
+            { han: '枝', pinyin: 'zhī', meaning: 'cành cây' },
+            { han: '摘', pinyin: 'zhāi', meaning: 'hái' },
+            { han: '门诊', pinyin: 'mén zhěn', meaning: 'phòng khám bệnh' },
+            { han: '使用', pinyin: 'shǐ yòng', meaning: 'sử dụng' },
+            { han: '移动电话', pinyin: 'yí dòng diàn huà', meaning: 'điện thoại di động' },
+            { han: '通行', pinyin: 'tōng xíng', meaning: 'đi lại, lưu thông' },
+            { han: '通道', pinyin: 'tōng dào', meaning: 'lối đi' },
+            { han: '烟火', pinyin: 'yān huǒ', meaning: 'khói lửa' }
+        ],
+        reading: '<p><strong>📖 标志的意义</strong></p><p>在公共场所，我们经常会看到各种各样的标志。比如在医院的门诊大楼里，墙上会写着“严禁吸烟”和“禁止使用移动电话”，以免打扰医生和病人。在医院后面的院子里，有很多美丽的花木。旁边竖着一个牌子，写着：“爱护花木，切勿攀枝摘花”。</p><p>另外，在一些办公楼的通道处，为了保证安全和安静，门上会写“非本院人员，请勿入内”。有的地方不让汽车进去，就会写“禁止机动车通行”或者“严禁烟火”。看懂这些标志，对我们的生活有很大的帮助。</p>',
+        questions: [
+            { q: '医院门诊大楼里为什么“禁止使用移动电话”？', options: ['A. 为了不打扰医生和病人', 'B. 因为手机没有信号', 'C. 医生不喜欢'], correct: 0 },
+            { q: '“严禁吸烟”是什么意思？', options: ['A. 可以吸烟', 'B. 绝对不许吸烟', 'C. 只能吸一点'], correct: 1 },
+            { q: '在院子里的花木旁边，牌子上写了什么？', options: ['A. 严禁烟火', 'B. 请勿入内', 'C. 爱护花木，切勿攀枝摘花'], correct: 2 },
+            { q: '“非本院人员，请勿入内”是什么意思？', options: ['A. 不是这里的工作人员不能进去', 'B. 所有人都可以进去', 'C. 只能汽车进去'], correct: 0 },
+            { q: '有花木的地方要求大家怎么做？', options: ['A. 切勿攀枝摘花', 'B. 严禁烟火', 'C. 禁止通行'], correct: 0 }
+        ]
+    };
+
+    // Bài 4
+    LESSONS[4] = {
+        title: 'Bài 4: 产品说明',
+        vocab: [
+            { han: '生产日期', pinyin: 'shēng chǎn rì qī', meaning: 'ngày sản xuất' },
+            { han: '有效期', pinyin: 'yǒu xiào qī', meaning: 'thời hạn có hiệu lực' },
+            { han: '保质期', pinyin: 'bǎo zhì qī', meaning: 'hạn sử dụng' },
+            { han: '用法用量', pinyin: 'yòng fǎ yòng liàng', meaning: 'cách dùng và liều lượng' },
+            { han: '此日期前饮用最佳', pinyin: 'cǐ rì qī qián yǐn yòng zuì jiā', meaning: 'tốt nhất nên uống trước ngày này' },
+            { han: '净含量', pinyin: 'jìng hán liàng', meaning: 'khối lượng tịnh' },
+            { han: '贮存方法', pinyin: 'zhù cún fāng fǎ', meaning: 'phương pháp bảo quản' },
+            { han: '开水', pinyin: 'kāi shuǐ', meaning: 'nước sôi' },
+            { han: '冲服', pinyin: 'chōng fú', meaning: 'pha uống' },
+            { han: '袋', pinyin: 'dài', meaning: 'túi, bịch' },
+            { han: '盒', pinyin: 'hé', meaning: 'hộp' },
+            { han: '顶部', pinyin: 'dǐng bù', meaning: 'phần đỉnh, phía trên' },
+            { han: '速冻', pinyin: 'sù dòng', meaning: 'cấp đông nhanh' },
+            { han: '三鲜', pinyin: 'sān xiān', meaning: 'tam tiên (nhân thập cẩm)' },
+            { han: '馅', pinyin: 'xiàn', meaning: 'nhân (bánh)' },
+            { han: '水饺', pinyin: 'shuǐ jiǎo', meaning: 'sủi cảo' },
+            { han: '克', pinyin: 'kè', meaning: 'gam' },
+            { han: '封口', pinyin: 'fēng kǒu', meaning: 'chỗ niêm phong' },
+            { han: '处', pinyin: 'chù', meaning: 'chỗ, nơi' }
+        ],
+        reading: '<p><strong>📖 看懂包装说明</strong></p><p>无论去超市买食品，还是去药店买药，我们都要学会看说明书或者包装上的信息。比如买一袋速冻三鲜馅水饺，要知道净含量是多少克。还要看生产日期和保质期，或者找“此日期前饮用最佳”。</p><p>吃药时更要小心，必须看清楚用法用量，比如是一次一袋，还是一次一盒，是用开水冲服还是直接吃。此外，还要注意贮存方法。为了方便查看，有些有效期会印在包装的顶部或封口处。</p>',
+        questions: [
+            { q: '买食品时，我们需要注意看什么？', options: ['A. 生产日期和保质期', 'B. 包装的颜色', 'C. 超市的名字'], correct: 0 },
+            { q: '吃药的时候，最重要的是看清楚什么？', options: ['A. 净含量', 'B. 用法用量', 'C. 贮存方法'], correct: 1 },
+            { q: '词语“冲服”一般需要用到什么？', options: ['A. 冰水', 'B. 饮料', 'C. 开水'], correct: 2 },
+            { q: '日期信息一般会印在包装的什么地方？', options: ['A. 底部', 'B. 顶部或封口处', 'C. 里面'], correct: 1 }
+        ]
+    };
+
+    // Unlock up to lesson 10
+    for (let i = 5; i <= 10; i++) {
         LESSONS[i] = null;
     }
 
-    // ======================= STATE =======================
     let currentLessonIdx = 1;
     let currentCardIndex = 0;
     let shuffledVocab = [];
     let vocabData = [];
     let isFlipped = false;
+    let cardDisplayMode = 'han'; // 'han' = Front Hán, 'pinyin' = Front Pinyin
+
+    // Progress State (per lesson)
+    let lessonProgress = {
+        flashcard: false,
+        quiz: false,
+        match: false,
+        reading: false
+    };
 
     // Quiz state
     let quizQuestions = [];
@@ -814,7 +878,6 @@
     const globalFill = document.getElementById('globalProgressFill');
     const globalLabel = document.getElementById('globalProgressLabel');
 
-    // ======================= RENDER DANH SÁCH BÀI =======================
     function renderLessonList() {
         lessonGrid.innerHTML = '';
         for (let i = 1; i <= 10; i++) {
@@ -841,19 +904,32 @@
             b.classList.toggle('active', parseInt(b.dataset.index) === idx);
         });
         renderLessonDetail(idx);
+        
+        // Cập nhật Global Progress (Dựa trên số bài hoàn thành)
         const progress = Math.min(100, Math.round((idx / 10) * 100));
         globalFill.style.width = progress + '%';
         globalLabel.textContent = progress + '%';
     }
+    
+    function updateLessonProgress() {
+        let completed = 0;
+        if(lessonProgress.flashcard) completed += 25;
+        if(lessonProgress.quiz) completed += 25;
+        if(lessonProgress.match) completed += 25;
+        if(lessonProgress.reading) completed += 25;
+        
+        const bar = document.getElementById('lessonProgressFill');
+        const text = document.getElementById('lessonProgressText');
+        if(bar) bar.style.width = completed + '%';
+        if(text) text.textContent = completed + '%';
+    }
 
-    // ======================= TẠO CÂU HỎI TRẮC NGHIỆM TỪ VỰNG =======================
     function generateQuizQuestions(vocab) {
         const questions = [];
         const shuffled = shuffleArray([...vocab]);
         const numQuestions = Math.min(shuffled.length, 10);
         for (let i = 0; i < numQuestions; i++) {
             const correct = shuffled[i];
-            // lấy 3 đáp án sai khác
             const others = vocab.filter(v => v.han !== correct.han);
             const wrongs = shuffleArray(others).slice(0, 3);
             const options = shuffleArray([correct, ...wrongs]);
@@ -866,7 +942,6 @@
         return questions;
     }
 
-    // ======================= RENDER CHI TIẾT BÀI =======================
     function renderLessonDetail(idx) {
         const lesson = LESSONS[idx];
         const detail = document.getElementById('lessonDetail');
@@ -882,6 +957,10 @@
             `;
             return;
         }
+
+        // Reset lesson progress
+        lessonProgress = { flashcard: false, quiz: false, match: false, reading: false };
+        cardDisplayMode = 'han'; // Reset mode khi đổi bài
 
         detail.classList.add('visible');
         vocabData = lesson.vocab;
@@ -908,6 +987,17 @@
                 <button class="detail-tab" data-tab="match"><i class="fas fa-link"></i> Ghép nghĩa</button>
                 <button class="detail-tab" data-tab="reading"><i class="fas fa-align-left"></i> Đọc hiểu</button>
             </div>
+            
+            <!-- Thanh tiến độ của bài học -->
+            <div class="lesson-progress-wrap">
+                <div class="lp-header">
+                    <span>Tiến độ bài ${idx}</span>
+                    <span id="lessonProgressText">0%</span>
+                </div>
+                <div class="lp-bg">
+                    <div class="lp-fill" id="lessonProgressFill"></div>
+                </div>
+            </div>
 
             <!-- FLASHCARD -->
             <div id="detailFlashcard" class="detail-content">
@@ -927,7 +1017,7 @@
                     </div>
                     <div class="card-controls">
                         <button id="prevCard"><i class="fas fa-chevron-left"></i> Trước</button>
-                        <button id="flipCardBtn"><i class="fas fa-sync"></i> Lật</button>
+                        <button id="toggleDisplayBtn" style="color: #b87333;"><i class="fas fa-exchange-alt"></i> Đổi mặt</button>
                         <button id="nextCard">Sau <i class="fas fa-chevron-right"></i></button>
                         <button id="shuffleCardBtn"><i class="fas fa-random"></i> Xáo</button>
                     </div>
@@ -1002,7 +1092,6 @@
             </div>
         `;
 
-        // ===== TABS =====
         document.querySelectorAll('.detail-tab').forEach(tab => {
             tab.addEventListener('click', function() {
                 document.querySelectorAll('.detail-tab').forEach(t => t.classList.remove('active'));
@@ -1020,13 +1109,12 @@
             });
         });
 
-        // ===== FLIPCARD =====
         const cardInner = document.getElementById('cardInner');
         const cardHan = document.getElementById('cardHan');
         const cardPinyin = document.getElementById('cardPinyin');
         const cardMeaning = document.getElementById('cardMeaning');
         const flipper = document.getElementById('cardFlipper');
-        const flipBtn = document.getElementById('flipCardBtn');
+        const toggleModeBtn = document.getElementById('toggleDisplayBtn');
         const prevBtn = document.getElementById('prevCard');
         const nextBtn = document.getElementById('nextCard');
         const shuffleBtn = document.getElementById('shuffleCardBtn');
@@ -1035,9 +1123,21 @@
         function renderCard(index) {
             const item = shuffledVocab[index];
             if (item) {
-                cardHan.textContent = item.han;
-                cardPinyin.textContent = item.pinyin;
+                if (cardDisplayMode === 'han') {
+                    // Front Hán, Back Pinyin + Nghĩa
+                    cardHan.textContent = item.han;
+                    cardHan.className = 'han';
+                    cardPinyin.textContent = item.pinyin;
+                    cardPinyin.className = 'pinyin';
+                } else {
+                    // Front Pinyin, Back Hán + Nghĩa
+                    cardHan.textContent = item.pinyin;
+                    cardHan.className = 'han pinyin-mode';
+                    cardPinyin.textContent = item.han;
+                    cardPinyin.className = 'pinyin han-mode';
+                }
                 cardMeaning.textContent = item.meaning;
+                
                 cardInner.classList.remove('flipped');
                 isFlipped = false;
                 vocabChips.forEach((chip, i) => {
@@ -1049,10 +1149,20 @@
         function flipCard() {
             isFlipped = !isFlipped;
             cardInner.classList.toggle('flipped', isFlipped);
+            
+            if(!lessonProgress.flashcard) {
+                lessonProgress.flashcard = true;
+                updateLessonProgress();
+            }
         }
 
         flipper.addEventListener('click', flipCard);
-        flipBtn.addEventListener('click', flipCard);
+
+        toggleModeBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            cardDisplayMode = cardDisplayMode === 'han' ? 'pinyin' : 'han';
+            renderCard(currentCardIndex);
+        });
 
         prevBtn.addEventListener('click', function() {
             currentCardIndex = (currentCardIndex - 1 + shuffledVocab.length) % shuffledVocab.length;
@@ -1088,7 +1198,6 @@
             });
         });
 
-        // ===== QUIZ =====
         function renderQuiz() {
             const q = quizQuestions[quizIndex];
             if (!q) return;
@@ -1134,6 +1243,11 @@
                             document.getElementById('quizProgress').textContent = '🎉 Hoàn thành!';
                             document.getElementById('quizHan').textContent = '🎊 Chúc mừng!';
                             document.getElementById('quizOptions').innerHTML = `<div style="text-align:center;padding:20px;color:#b87333;font-size:18px;">Bạn đã hoàn thành trắc nghiệm!<br>Điểm: ${quizScore}/${quizQuestions.length}</div>`;
+                            
+                            if(!lessonProgress.quiz) {
+                                lessonProgress.quiz = true;
+                                updateLessonProgress();
+                            }
                         }
                     }, 1200);
                 });
@@ -1148,14 +1262,17 @@
             renderQuiz();
         });
 
-        // ===== MATCH =====
         function renderMatch() {
             const leftContainer = document.getElementById('matchLeft');
             const rightContainer = document.getElementById('matchRight');
             const status = document.getElementById('matchStatus');
 
-            if (matchedPairs.length === matchPairs.length) {
+            if (matchedPairs.length === matchPairs.length && matchPairs.length > 0) {
                 status.textContent = '🎉 Tuyệt vời! Bạn đã ghép đúng tất cả!';
+                if(!lessonProgress.match) {
+                    lessonProgress.match = true;
+                    updateLessonProgress();
+                }
             } else {
                 status.textContent = `Đã ghép: ${matchedPairs.length} / ${matchPairs.length}`;
             }
@@ -1169,7 +1286,6 @@
                 </div>
             `).join('');
 
-            // shuffle right
             const shuffledRight = shuffleArray([...rightItems]);
             rightContainer.innerHTML = shuffledRight.map((p) => `
                 <div class="match-item" data-type="right" data-pairidx="${matchPairs.indexOf(p)}">
@@ -1177,14 +1293,12 @@
                 </div>
             `).join('');
 
-            // show matched items
             matchedPairs.forEach(idx => {
                 const p = matchPairs[idx];
                 leftContainer.innerHTML += `<div class="match-item matched">${p.han} ✅</div>`;
                 rightContainer.innerHTML += `<div class="match-item matched">${p.meaning} ✅</div>`;
             });
 
-            // Event
             document.querySelectorAll('.match-item:not(.matched)').forEach(el => {
                 el.addEventListener('click', function() {
                     if (this.classList.contains('matched')) return;
@@ -1246,9 +1360,9 @@
             renderMatch();
         });
 
-        // ===== READING =====
         const resetBtn = document.getElementById('resetReadingBtn');
         const feedback = document.getElementById('feedbackArea');
+        let answeredQuestions = 0;
 
         lesson.questions.forEach((q, idx) => {
             const radios = document.querySelectorAll(`input[name="q${idx}"]`);
@@ -1258,6 +1372,11 @@
                     const questionBlock = this.closest('.question-block');
                     const labels = questionBlock.querySelectorAll('label');
                     const answerFeedback = document.getElementById(`answerFeedback${idx}`);
+                    
+                    if(!questionBlock.classList.contains('answered')) {
+                        answeredQuestions++;
+                    }
+
                     labels.forEach(label => {
                         label.classList.remove('answer-correct', 'answer-wrong');
                     });
@@ -1272,11 +1391,18 @@
                         answerFeedback.textContent = `✗ Chưa đúng. Đáp án đúng: ${q.options[q.correct]}`;
                     }
                     questionBlock.classList.add('answered');
+                    
+                    // Cập nhật progress nếu làm xong bài đọc
+                    if(answeredQuestions >= lesson.questions.length && !lessonProgress.reading) {
+                        lessonProgress.reading = true;
+                        updateLessonProgress();
+                    }
                 });
             });
         });
 
         resetBtn.addEventListener('click', function() {
+            answeredQuestions = 0;
             document.querySelectorAll('.question-block').forEach(questionBlock => {
                 questionBlock.classList.remove('answered');
                 questionBlock.querySelectorAll('input[type="radio"]').forEach(radio => {
@@ -1296,6 +1422,7 @@
         renderCard(0);
         renderQuiz();
         renderMatch();
+        updateLessonProgress();
     }
 
     function shuffleArray(arr) {
@@ -1307,6 +1434,7 @@
     }
 
     renderLessonList();
+    selectLesson(1);
 })();
 </script>
 </body>
