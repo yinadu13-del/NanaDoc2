@@ -688,7 +688,7 @@
 
     <div class="app-header">
         <h1><i class="fas fa-chalkboard-teacher"></i> Đọc 2 cùng cô Nana</h1>
-        <span class="sub"><i class="far fa-star"></i> 10 bài</span>
+        <span class="sub"><i class="far fa-star"></i> 15 bài</span>
     </div>
 
     <div class="global-progress">
@@ -813,7 +813,7 @@
             { han: '有效期', pinyin: 'yǒu xiào qī', meaning: 'thời hạn có hiệu lực' },
             { han: '保质期', pinyin: 'bǎo zhì qī', meaning: 'hạn sử dụng' },
             { han: '用法用量', pinyin: 'yòng fǎ yòng liàng', meaning: 'cách dùng liều lượng' },
-            { han: '此日期前饮用最佳', pinyin: 'cǐ rì qī qián yǐn yòng zuì jiā', meaning: 'tốt nhất uống trước ngày này' },
+            { han: '此日期前饮用最佳', pinyin: 'cǐ rì q qián yǐn yòng zuì jiā', meaning: 'tốt nhất uống trước ngày này' },
             { han: '净含量', pinyin: 'jìng hán liàng', meaning: 'khối lượng tịnh' },
             { han: '贮存方法', pinyin: 'zhù cún fāng fǎ', meaning: 'phương pháp bảo quản' },
             { han: '开水', pinyin: 'kāi shuǐ', meaning: 'nước sôi' },
@@ -925,15 +925,14 @@
             { han: '研究', pinyin: 'yán jiū', meaning: 'nghiên cứu' },
             { han: '现象', pinyin: 'xiàn xiàng', meaning: 'hiện tượng' },
             { han: '称为', pinyin: 'chēng wéi', meaning: 'gọi là' },
-            { han: '似乎', pinyin: 'sì hu', meaning: 'dường như' },
-            { han: '常识性', pinyin: 'cháng shí xìng', meaning: 'tính thường thức' },
+            { han: '似乎', pinyin: 'sì hu', meaning: '常识性', meaning: 'tính thường thức' },
             { han: '稍', pinyin: 'shāo', meaning: 'hơi' },
             { han: '往往', pinyin: 'wǎng wǎng', meaning: 'thường thường' },
             { han: '等于', pinyin: 'děng yú', meaning: 'bằng' }
         ],
         reading: '<p><strong>📖 姆佩巴效应</strong></p><p>按照常识性的思考，冷水肯定比热水先结冰。但有一个叫姆佩巴的学生发现热牛奶比冷牛奶先结冰。后来这种现象被称为“姆佩巴效应”。</p>',
         questions: [
-            { q: '姆佩巴大惑不解地发现了什么？', options: ['A. 热牛奶比冷牛奶先结冰', 'B. 冷牛奶先结冰', 'C. 牛奶不能 and 结冰'], correct: 0 },
+            { q: '姆佩巴大惑不解地发现了什么？', options: ['A. 热牛奶比冷牛奶先结冰', 'B. 冷牛奶先结冰', 'C. 牛奶不能结冰'], correct: 0 },
             { q: '这种热的液体先结冰的现象最后被称为什么？', options: ['A. 常识性课题', 'B. 姆佩巴效应', 'C. 物理现象'], correct: 1 }
         ]
     };
@@ -1031,7 +1030,7 @@
         ]
     };
 
-    // Bài 10 (NEW)
+    // Bài 10
     LESSONS[10] = {
         title: 'Bài 10: 招聘的故事',
         vocab: [
@@ -1063,16 +1062,246 @@
             { han: '富有', pinyin: 'fù yǒu', meaning: 'giàu có, phong phú' },
             { han: '标准', pinyin: 'biāo zhǔn', meaning: 'tiêu chuẩn' }
         ],
-        reading: '<p><strong>📖 招聘的细节</strong></p><p>一家大公司正在公开招聘新-manager (经理)。许多优秀的年轻人前来应聘。经理事先并没有内定任何人，而是通过录音和暗中观察来考察大家的素质。有个小伙子在进门时，特意用抹布把脚下的脏东西擦干净；当看到一位年长者进来时，他立刻站起来让座，并把掉在地上的文件 拾 起来恭敬地递过去。最后，公司凭着这些严谨的细小标准录用了他，证明了礼貌和素质才是成功的关键。</p>',
+        reading: '<p><strong>📖 招聘的细节</strong></p><p>一家大公司正在公开招聘新经理。许多优秀的年轻人前来应聘。经理事先并没有内定任何人，而是通过录音和暗中观察来考察大家的素质。有个小伙子在进门时，特意用抹布把脚下的脏东西擦干净；当看到一位年长者进来时，他立刻站起来让座，并把掉在地上的文件拾起来恭敬地递过去。最后，公司凭着这些严谨的细小标准录用了他，证明了礼貌和素质才是成功的关键。</p>',
         questions: [
             { q: '公司招聘时事先有没有内定人选？', options: ['A. 有内定', 'B. 事先并没有内定任何人', 'C. 只有经理知道'], correct: 1 },
-            { q: '小伙子在对应时做了什么举动赢得好感？', options: ['A. 擦干净鞋子、让座并帮长者, 递文件', 'B. 说话声音很大', 'C. 买了礼物给经理'], correct: 0 },
+            { q: '小伙子在应聘时做了什么举动赢得好感？', options: ['A. 擦干净鞋子、让座并帮长者递文件', 'B. 说话声音很大', 'C. 买了礼物给经理'], correct: 0 },
             { q: '公司最终凭什么标准录用了小伙子？', options: ['A. 凭学历高低', 'B. 凭礼貌和严谨的素质细节', 'C. 凭运气'], correct: 1 },
             { q: '文中“长者”指的是什么人？', options: ['A. 年长的前辈或老人', 'B. 年轻的小伙子', 'C. 公司经理'], correct: 0 }
         ]
     };
 
-    // ======================= STATE =======================
+    // Bài 11
+    LESSONS[11] = {
+        title: 'Bài 11: 买票的经历',
+        vocab: [
+            { han: '票', pinyin: 'piào', meaning: 'vé' },
+            { han: '暑假', pinyin: 'shǔ jià', meaning: 'nghỉ hè' },
+            { han: '寒假', pinyin: 'hán jià', meaning: 'nghỉ đông' },
+            { han: '放假', pinyin: 'fàng jià', meaning: 'nghỉ lễ, nghỉ tết' },
+            { han: '兴奋', pinyin: 'xīng fèn', meaning: 'hứng khởi, phấn khích' },
+            { han: '如何', pinyin: 'rú hé', meaning: 'như thế nào' },
+            { han: '度过', pinyin: 'dù guò', meaning: 'trải qua' },
+            { han: '任务', pinyin: 'rèn wù', meaning: 'nhiệm vụ' },
+            { han: '代购', pinyin: 'dài gòu', meaning: 'mua hộ' },
+            { han: '点', pinyin: 'diǎn', meaning: 'nơi, chỗ' },
+            { han: '售票员', pinyin: 'shòu piào yuán', meaning: 'nhân viên bán vé' },
+            { han: '售票处', pinyin: 'shòu piào chù', meaning: 'nơi bán vé, phòng vé' },
+            { han: '愣', pinyin: 'lèng', meaning: 'sững sờ, ngẩn ra' },
+            { han: '尾', pinyin: 'wěi', meaning: 'đuôi, cuối' },
+            { han: '排队', pinyin: 'pái duì', meaning: 'xếp hàng' },
+            { han: '微笑', pinyin: 'wēi xiào', meaning: 'mỉm cười' },
+            { han: '好不容易', pinyin: 'hǎo bù róng yì', meaning: 'rất khó khăn, vất vả lắm mới' },
+            { han: '高峰期', pinyin: 'gāo fēng qī', meaning: 'thời gian cao điểm' },
+            { han: '紧张', pinyin: 'jǐn zhāng', meaning: 'căng thẳng, khan hiếm' },
+            { han: '同情', pinyin: 'tóng qíng', meaning: 'đồng cảm, thương cảm' },
+            { han: '无可奈何', pinyin: 'wú kě nài hé', meaning: 'đành chịu, không còn cách nào khác' },
+            { han: '苏州', pinyin: 'Sū zhōu', meaning: 'Tô Châu' },
+            { han: '得意', pinyin: 'dé yì', meaning: 'đắc ý, tự đắc' },
+            { han: '浸湿', pinyin: 'jìn shī', meaning: 'thấm ướt, làm ướt' },
+            { han: '期待', pinyin: 'qī dài', meaning: 'mong đợi, kỳ vọng' },
+            { han: '白跑', pinyin: 'bái pǎo', meaning: 'chạy công không, đi công cốc' },
+            { han: '天堂', pinyin: 'tiān táng', meaning: 'thiên đường' },
+            { han: '总算', pinyin: 'zǒng suàn', meaning: 'cuối cùng cũng, tính ra thì' },
+            { han: '脏', pinyin: 'zāng', meaning: 'bẩn' }
+        ],
+        reading: '<p><strong>📖 购票的故事</strong></p><p>暑假就要到了，大家都兴奋地思考如何度过这个假期。小明接到一个任务：去苏州旅游并顺便帮朋友代购车票。正值旅游高峰期，车票非常紧张。小明来到售票处时，发现排队的人像一条长龙一样望不到尾。他好不容易排到队，衣服都被汗水浸湿了。售票员微笑着用无可奈何的语气告诉他票已经卖完了。小明愣了一下，觉得自己白跑了一趟。不过，他总算明白了在高峰期买票真是一件不容易的事！</p>',
+        questions: [
+            { q: '小明在哪个季节准备去苏州旅游？', options: ['A. 寒假', 'B. 暑假', 'C. 春节'], correct: 1 },
+            { q: '为什么车票很难买到？', options: ['A. 正值高峰期，票很紧张', 'B. 售票处关门了', 'C. 小明没有钱'], correct: 0 },
+            { q: '售票员用什么态度告诉小明票卖完了？', options: ['A. 生气地大喊', 'B. 微笑着用无可奈何的语气', 'C. 得意地笑'], correct: 1 },
+            { q: '小明的这次购票经历结果怎么样？', options: ['A. 轻松买到了票', 'B. 白跑了一趟，票卖完了', 'C. 帮所有人买到了票'], correct: 1 }
+        ]
+    };
+
+    // Bài 12
+    LESSONS[12] = {
+        title: 'Bài 12: 火车上的惊魂',
+        vocab: [
+            { han: '醒', pinyin: 'xǐng', meaning: 'Tỉnh' },
+            { han: '物品', pinyin: 'wùpǐn', meaning: 'Vật dụng' },
+            { han: '翻', pinyin: 'fān', meaning: 'Lật, trở mình, lục xới' },
+            { han: '气急败坏', pinyin: 'qìjíbàihuài', meaning: 'Hổn hển, vội vã hoảng hốt' },
+            { han: '大惊失色', pinyin: 'dàjīngshīsè', meaning: 'Cực kỳ hoảng sợ, kinh hãi biến sắc' },
+            { han: '赶紧', pinyin: 'gǎnjǐn', meaning: 'Vội vàng, hấp tấp' },
+            { han: '阳台', pinyin: 'yángtái', meaning: 'Ban công' },
+            { han: '兜', pinyin: 'dōu', meaning: 'Cái túi, cái bọc' },
+            { han: '掏', pinyin: 'tāo', meaning: 'Móc, đào, lấy ra' },
+            { han: '傻', pinyin: 'shǎ', meaning: 'Ngây ngốc, thẫn thờ' },
+            { han: '反应', pinyin: 'fǎnyìng', meaning: 'Phản ứng' },
+            { han: '奔', pinyin: 'bèn', meaning: 'Cấp tốc, gấp rút' },
+            { han: '恢复', pinyin: 'huīfù', meaning: 'Hồi phục, khôi phục' },
+            { han: '惨', pinyin: 'cǎn', meaning: 'Thê thảm' },
+            { han: '车次', pinyin: 'chēcì', meaning: 'Chuyến tàu (xe)' },
+            { han: '保证', pinyin: 'bǎozhèng', meaning: 'Bảo đảm' },
+            { han: '抱怨', pinyin: 'bàoyuàn', meaning: 'Oán trách' },
+            { han: '摆弄', pinyin: 'bǎinòng', meaning: 'Loay hoay, lật lui lật tới' },
+            { han: '状态', pinyin: 'zhuàngtài', meaning: 'Trạng thái' },
+            { han: '渐渐', pinyin: 'jiànjiàn', meaning: 'Dần dần, từ từ' },
+            { han: '隐隐约约', pinyin: 'yǐnyǐnyuèyuè', meaning: 'Lờ mờ, lúc ẩn lúc hiện' },
+            { han: '目的地', pinyin: 'mùdìdì', meaning: 'Điểm đến' },
+            { han: '勇气', pinyin: 'yǒngqì', meaning: 'Dũng khí' },
+            { han: '嘲笑', pinyin: 'cháoxiào', meaning: 'Cười nhạo, chế giễu' },
+            { han: '安慰', pinyin: 'ānwèi', meaning: 'An ủi' },
+            { han: '极度', pinyin: 'jìdù', meaning: 'Cực độ' },
+            { han: '递', pinyin: 'dì', meaning: 'Đưa, gửi' },
+            { han: '乘务员', pinyin: 'chéngwùyuán', meaning: 'Nhân viên phục vụ (trên tàu, xe)' },
+            { han: '呼吸', pinyin: 'hūxī', meaning: 'Hô hấp, thở' },
+            { han: '忧愁', pinyin: 'yōuchóu', meaning: 'Lo lắng, sầu não' },
+            { han: '彻底', pinyin: 'chèdǐ', meaning: 'Triệt để, hoàn toàn' },
+            { han: '影子', pinyin: 'yǐngzi', meaning: 'Cái bóng' },
+            { han: '暖暖', pinyin: 'nuǎnnuǎn', meaning: 'Ấm áp' },
+            { han: '此时此刻', pinyin: 'cǐshí cǐkè', meaning: 'Vào thời khắc đó, ngay lúc này' }
+        ],
+        reading: '<p><strong>📖 火车上的惊魂</strong></p><p>在去往目的地的一趟车次上，我刚从睡梦中醒过来，发现自己的物品被别人翻乱了。我顿时大惊失色，气急败坏地赶紧在兜里掏了掏。发现最重要的钱包还在，我才没有彻底傻掉。这时候，乘务员走过来安慰我，保证会查清楚。渐渐地，我恢复了平稳的状态，深呼吸，不再极度忧愁。</p>',
+        questions: [
+            { q: '我醒来后为什么大惊失色？', options: ['A. 发现物品被翻乱了', 'B. 坐过了站', 'C. 找不到乘务员'], correct: 0 },
+            { q: '谁过来安慰我？', options: ['A. 邻居', 'B. 乘务员', 'C. 朋友'], correct: 1 }
+        ]
+    };
+
+    // Bài 13
+    LESSONS[13] = {
+        title: 'Bài 13: 钉子的故事',
+        vocab: [
+            { han: '钉子', pinyin: 'dīngzi', meaning: 'Cây đinh' },
+            { han: '脾气', pinyin: 'píqi', meaning: 'Tính cách' },
+            { han: '发脾气', pinyin: 'fā píqi', meaning: 'Phát cáu, nóng nảy' },
+            { han: '钉', pinyin: 'dìng', meaning: 'Đóng (đinh)' },
+            { han: '后院', pinyin: 'hòuyuàn', meaning: 'Hậu viện, nhà sau' },
+            { han: '数量', pinyin: 'shùliàng', meaning: 'Số lượng' },
+            { han: '减少', pinyin: 'jiǎnshǎo', meaning: 'Cắt giảm, giảm bớt' },
+            { han: '控制', pinyin: 'kòngzhì', meaning: 'Khống chế, kiềm chế' },
+            { han: '耐性', pinyin: 'nàixìng', meaning: 'Tính nhẫn nại' },
+            { han: '拔', pinyin: 'bá', meaning: 'Nhổ' },
+            { han: '疤痕', pinyin: 'bāhén', meaning: 'Vết sẹo, dấu vết' },
+            { han: '洞', pinyin: 'dòng', meaning: 'Lỗ, hố' },
+            { han: '捅', pinyin: 'tǒng', meaning: 'Đâm, chọc' },
+            { han: '伤口', pinyin: 'shāngkǒu', meaning: 'Vết thương' },
+            { han: '伤痛', pinyin: 'shāngtòng', meaning: 'Nỗi đau' },
+            { han: '令', pinyin: 'lǐng', meaning: 'Khiến, làm cho' },
+            { han: '承受', pinyin: 'chéngshòu', meaning: 'Chịu đựng, gánh chịu' },
+            { han: '理由', pinyin: 'lǐyóu', meaning: 'Lý do' },
+            { han: '造成', pinyin: 'zàochéng', meaning: 'Gây ra, tạo thành' },
+            { han: '伤害', pinyin: 'shānghài', meaning: 'Tổn hại' },
+            { han: '宽容', pinyin: 'kuānróng', meaning: 'Khoan dung' },
+            { han: '看待', pinyin: 'kàndài', meaning: 'Nhìn nhận, đối đãi' },
+            { han: '意想不到', pinyin: 'yìxiǎng búdào', meaning: 'Ngoài tưởng tượng' },
+            { han: '扇', pinyin: 'shàn', meaning: 'Cánh, tấm' },
+            { han: '完整', pinyin: 'wánzhěng', meaning: 'Hoàn chỉnh' },
+            { han: '乱', pinyin: 'luàn', meaning: 'Lộn xộn, bừa bãi' },
+            { han: '袋', pinyin: 'dài', meaning: 'Bao, túi' },
+            { han: '根', pinyin: 'gēn', meaning: 'Chiếc, cây (đinh)' },
+            { han: '将', pinyin: 'jiàng', meaning: 'Sẽ' },
+            { han: '刀子', pinyin: 'dāozi', meaning: 'Con dao' },
+            { han: '之间', pinyin: 'zhījiān', meaning: 'Ở giữa' },
+            { han: '窗户', pinyin: 'chuānghu', meaning: 'Cửa sổ' }
+        ],
+        reading: '<p><strong>📖 钉子的故事</strong></p><p>从前，有一个脾气很坏的男孩。他的父亲给了他一袋钉子，告诉他每次发脾气时，就去后院的木栅栏上钉一根钉子。第一天，男孩钉了三十七根。后来他学会了控制脾气，每天钉的数量减少了。当他终于不再乱发脾气时，父亲又让他每天拔出一根。当所有钉子都拔出来后，父亲带他来到栅栏前，说：“你做得很好，但看看这些洞。它们就像你发脾气时造成的伤口，疤痕永远都在。”这让男孩明白了伤害别人会留下永远的伤痛。</p>',
+        questions: [
+            { q: '男孩每次发脾气时要做什么？', options: ['A. 在后院栅栏上钉钉子', 'B. 拔钉子', 'C. 砸窗户'], correct: 0 },
+            { q: '栅栏上的洞代表什么？', options: ['A. 一扇门', 'B. 造成的伤害和疤痕', 'C. 宽容'], correct: 1 }
+        ]
+    };
+
+    // Bài 14
+    LESSONS[14] = {
+        title: 'Bài 14: 踢猫效应',
+        vocab: [
+            { han: '洗漱', pinyin: 'xǐshù', meaning: 'Tắm rửa đánh răng' },
+            { han: '赶', pinyin: 'gǎn', meaning: 'Đuổi, đuổi theo, vội vã, kịp' },
+            { han: '闯红灯', pinyin: 'chuǎng hóngdēng', meaning: 'Vượt đèn đỏ' },
+            { han: '拦', pinyin: 'lán', meaning: 'Ngăn lại, chặn lại' },
+            { han: '好说歹说', pinyin: 'hǎoshuōdǎishuō', meaning: 'Nói / năn nỉ hết lời' },
+            { han: '罚单', pinyin: 'fádān', meaning: 'Giấy phạt' },
+            { han: '吃枪药', pinyin: 'chī qiāngyào', meaning: 'Ăn phải thuốc súng' },
+            { han: '交代', pinyin: 'jiāodài', meaning: 'Bàn giao, giải thích' },
+            { han: '秘书', pinyin: 'mìshū', meaning: 'Thư ký' },
+            { han: '劈头盖脸', pinyin: 'pītóugàiliǎn', meaning: 'Đổ ập xuống (đầu/mặt)' },
+            { han: '痛骂', pinyin: 'tòngmà', meaning: 'Mắng nhiếc dữ dội' },
+            { han: '莫名其妙', pinyin: 'mòmíng qímiǎo', meaning: 'Ù ù cạc cạc, không hiểu ra làm sao' },
+            { han: '走廊', pinyin: 'zǒuláng', meaning: 'Hành lang' },
+            { han: '恶劣', pinyin: 'èliè', meaning: 'Tồi tệ, xấu xa' },
+            { han: '职位', pinyin: 'zhíwèi', meaning: 'Chức vụ' },
+            { han: '清洁工', pinyin: 'qīngjiégōng', meaning: 'Người dọn dẹp' },
+            { han: '没头没脑', pinyin: 'méitóu méinǎo', meaning: 'Đầu óc trống rỗng' },
+            { han: '一连串', pinyin: 'yì liǎnchuàn', meaning: 'Một loạt, một chuỗi' },
+            { han: '指责', pinyin: 'zhǐzé', meaning: 'Chỉ trích, khiển trách' },
+            { han: '憋', pinyin: 'biē', meaning: 'Kìm nén, không cho ra' },
+            { han: '闷气', pinyin: 'mènqì', meaning: 'Sự khó chịu, ngột ngạt' },
+            { han: '趴', pinyin: 'pā', meaning: 'Nằm, bò' },
+            { han: '零食', pinyin: 'língshí', meaning: 'Đồ ăn vặt' },
+            { han: '修理', pinyin: 'xiūlǐ', meaning: 'Chỉnh đốn' },
+            { han: '顿', pinyin: 'dùn', meaning: 'Bữa, hồi, trận' },
+            { han: '愤愤', pinyin: 'fènfèn', meaning: 'Nổi giận, tức tối' },
+            { han: '无故', pinyin: 'wúgù', meaning: 'Vô cớ' },
+            { han: '百思不解', pinyin: 'bǎisī bùjiě', meaning: 'Nghĩ mãi không ra' },
+            { han: '喵呜', pinyin: 'miāowū', meaning: 'Tiếng mèo kêu (Meow)' },
+            { han: '谨慎', pinyin: 'jǐnshèn', meaning: 'Thận trọng' },
+            { han: '迅速', pinyin: 'xùnsù', meaning: 'Nhanh chóng' },
+            { han: '溜', pinyin: 'liū', meaning: 'Chuồn, biến' },
+            { han: '来不及', pinyin: 'láibují', meaning: 'Không kịp' },
+            { han: '必须', pinyin: 'bìxū', meaning: 'Bắt buộc, nhất định' },
+            { han: '阵', pinyin: 'zhèn', meaning: 'Trận' },
+            { han: '末', pinyin: 'mò', meaning: 'Chưa' },
+            { han: '懒', pinyin: 'lǎn', meaning: 'Lười biếng' },
+            { han: '怒由心起', pinyin: 'nùyóu xīnqǐ', meaning: 'Tức giận tột độ' },
+            { han: '狠狠', pinyin: 'hènhèn', meaning: 'Hung hăng, hung dữ' },
+            { han: '犯', pinyin: 'fàn', meaning: 'Phạm phải' },
+            { han: '防止', pinyin: 'fángzhǐ', meaning: 'Ngăn chặn, đề phòng' }
+        ],
+        reading: '<p><strong>📖 踢猫效应</strong></p><p>早上，王老板洗漱后赶去上班，因为闯红灯被拦下，好说歹说还是吃了一张罚单。到了公司，他像吃了枪药一样，把秘书劈头盖脸痛骂了一顿。秘书觉得莫名其妙，在走廊遇到清洁工，便没头没脑地指责了一连串。清洁工憋了一肚子闷气，回家看到儿子趴在桌上吃零食，狠狠地修理了他一顿。儿子愤愤地回房间，看到家里的猫，怒由心起，狠狠踢了猫一脚。这就是“踢猫效应”。</p>',
+        questions: [
+            { q: '王老板为什么会吃罚单？', options: ['A. 闯红灯', 'B. 乱停车', 'C. 没带驾照'], correct: 0 },
+            { q: '坏情绪最后发泄在谁身上？', options: ['A. 秘书', 'B. 最弱小的对象（猫）', 'C. 清洁工'], correct: 1 }
+        ]
+    };
+
+    // Bài 15 (NEW)
+    LESSONS[15] = {
+        title: 'Bài 15: 富翁与飞行员',
+        vocab: [
+            { han: '飞行员', pinyin: 'fēixíngyuán', meaning: 'Phi công' },
+            { han: '目的地', pinyin: 'mùdìdì', meaning: 'Điểm đến' },
+            { han: '汇报', pinyin: 'huìbào', meaning: 'Báo cáo, trình báo' },
+            { han: '降落伞包', pinyin: 'jiàngluòsǎn bāo', meaning: 'Balo dù nhảy' },
+            { han: '富翁', pinyin: 'fùwēng', meaning: 'Phú ông, người giàu có' },
+            { han: '告示', pinyin: 'gàoshi', meaning: 'Thông báo, cáo thị' },
+            { han: '金币', pinyin: 'jīnbì', meaning: 'Đồng tiền vàng' },
+            { han: '吝啬', pinyin: 'lìnsè', meaning: 'Bủn xỉn, keo kiệt' },
+            { han: '舍不得', pinyin: 'shěbude', meaning: 'Không lỡ, tiếc' },
+            { han: '故作', pinyin: 'gùzuò', meaning: 'Cố tỏ ra, giả vờ' },
+            { han: '惊慌', pinyin: 'jīnghuāng', meaning: 'Hoảng hốt, hoảng sợ' },
+            { han: '钻石戒指', pinyin: 'zuànshí jièzhi', meaning: 'Nhẫn kim cương' },
+            { han: '钥匙', pinyin: 'yàoshi', meaning: 'Chìa khóa' },
+            { han: '掌管', pinyin: 'zhǎngguǎn', meaning: 'Quản lý, nắm giữ' },
+            { han: '出差', pinyin: 'chūchāi', meaning: 'Đi công tác' },
+            { han: '情绪', pinyin: 'qíngxù', meaning: 'Cảm xúc, tâm trạng' },
+            { han: '受害者', pinyin: 'shòuhàizhě', meaning: 'Nạn nhân, người chịu thiệt thòi' },
+            { han: '现状', pinyin: 'xiànzhuàng', meaning: 'Hiện trạng, tình trạng hiện tại' },
+            { han: '毫无办法', pinyin: 'háo wú bànfǎ', meaning: 'Hoàn toàn không có cách nào' },
+            { han: '愤怒', pinyin: 'fènnù', meaning: 'Phẫn nộ, tức giận' },
+            { han: '责怪', pinyin: 'zéguài', meaning: 'Trách móc, đổ lỗi' },
+            { han: '独处', pinyin: 'dúchǔ', meaning: 'Ở một mình' },
+            { han: '玩耍', pinyin: 'wánshuǎ', meaning: 'Vui chơi, đùa giỡn' },
+            { han: '一本正经', pinyin: 'yìběn zhèngjīng', meaning: 'Nghiêm trang, đứng đắn' },
+            { han: '沉思', pinyin: 'chénsī', meaning: 'Trầm tư, suy nghĩ sâu xa' },
+            { han: '兜圈子', pinyin: 'dōu quānzi', meaning: 'Chạy vòng quanh' },
+            { han: '衔', pinyin: 'xián', meaning: 'Ngậm (ở miệng)' },
+            { han: '树枝', pinyin: 'shùzhī', meaning: 'Cành cây' },
+            { han: '自娱自乐', pinyin: 'zìyú zìlè', meaning: 'Tự làm mình vui, tự giải trí' },
+            { han: '丝毫', pinyin: 'sīháo', meaning: 'Mẩy may, chút nào' },
+            { han: '鼓掌喝彩', pinyin: 'gǔzhǎng hècǎi', meaning: 'Vỗ tay reo hò, cổ vũ' },
+            { han: '毛线球', pinyin: 'máoxiàn qiú', meaning: 'Cuộn len' },
+            { han: '松紧带', pinyin: 'sōngjǐndài', meaning: 'Dây thun co giãn' }
+        ],
+        reading: '<p><strong>📖 富翁与飞行员</strong></p><p>一位吝啬的富翁带着一袋金币和钻石戒指去出差。快到目的地时，飞行员忽然惊慌地汇报说飞机出了故障，毫无办法，只能跳伞。飞行员背上降落伞包，准备跳下去。富翁气急败坏地责怪飞行员，他舍不得自己的财产。平时总是故作一本正经的富翁，此刻情绪失控，愤怒又害怕。他觉得自己是个可怜的受害者，对现状毫无办法。最后，飞行员自己跳了下去，留下富翁在沉思该如何保住他的金币。</p>',
+        questions: [
+            { q: '飞行员为什么准备跳伞？', options: ['A. 因为飞机出了故障', 'B. 因为他想玩耍', 'C. 因为他要出差'], correct: 0 },
+            { q: '富翁当时的情绪是怎样的？', options: ['A. 很高兴', 'B. 愤怒又害怕', 'C. 丝毫不在乎'], correct: 1 }
+        ]
+    };
+
     let currentLessonIdx = 1;
     let currentCardIndex = 0;
     let shuffledVocab = [];
@@ -1107,11 +1336,11 @@
 
     function renderLessonList() {
         lessonGrid.innerHTML = '';
-        for (let i = 1; i <= 10; i++) {
+        for (let i = 1; i <= 15; i++) { // Cập nhật lên 15 bài
             const btn = document.createElement('button');
             btn.className = `lesson-btn ${i === currentLessonIdx ? 'active' : ''}`;
             btn.dataset.index = i;
-            const hasContent = LESSONS[i] !== null;
+            const hasContent = LESSONS[i] !== null && LESSONS[i] !== undefined;
             btn.innerHTML = `
                 <i class="fas ${hasContent ? 'fa-book-open' : 'fa-lock'}"></i>
                 <span>Bài ${i}</span>
@@ -1132,7 +1361,7 @@
         });
         renderLessonDetail(idx);
         
-        const progress = Math.min(100, Math.round((idx / 10) * 100));
+        const progress = Math.min(100, Math.round((idx / 15) * 100)); // Chia cho 15 tổng số bài
         globalFill.style.width = progress + '%';
         globalLabel.textContent = progress + '%';
     }
@@ -1647,7 +1876,7 @@
     }
 
     renderLessonList();
-    selectLesson(1);
+    selectLesson(15); // Tự động mở bài 15 khi load trang
 })();
 </script>
 </body>
